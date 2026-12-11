@@ -22,7 +22,7 @@ Both run the same site. The difference is where it runs and who can reach it.
 | Ask Claude to fix (Cleanup) | Yes, if Claude Code is installed on that PC | No |
 | Installing | Run an installer | One command, or a Portainer stack |
 
----
+<p><img src="docs/divider.svg" width="100%" height="8" alt=""></p>
 
 # 🪟 Install on Windows
 
@@ -38,7 +38,7 @@ It runs on Windows 10 or 11 (64-bit), starts with Windows, keeps an icon by the 
 - **Change setup later:** right-click the PlexMonitor icon by the clock and choose **Settings and setup**.
 - **Uninstall:** Start menu > PlexMonitor > **Uninstall PlexMonitor**, or Windows **Settings > Apps**.
 
----
+<p><img src="docs/divider.svg" width="100%" height="8" alt=""></p>
 
 # 🐳 Install with Docker
 
