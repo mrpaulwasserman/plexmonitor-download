@@ -1,6 +1,7 @@
-# PlexMonitor on a Linux server with Docker. See README.md for the full steps.
+# PlexMonitor on a Linux server with Docker. See README.md for the full steps (or use install.sh, which does them for you).
 #   docker compose up -d
-# Then open http://<server>:8790/setup in any browser at home to set it up.
+# Then open http://<server>:8790/setup in any browser at home to set it up. Nothing below needs editing:
+# PlexMonitor runs as the owner of ./data and uses the server's time zone.
 services:
   plexmonitor:
     image: ghcr.io/mrpaulwasserman/plexmonitor:latest
@@ -9,11 +10,10 @@ services:
     # Host networking: PlexMonitor reaches Plex on your network directly. After the first setup, the setup page
     # (Plex sign-in, server, libraries) works only on the server itself or through an SSH tunnel.
     network_mode: host
-    user: "1000:1000"            # match the owner of ./data on the server (id -u and id -g)
     environment:
-      TZ: America/New_York       # your time zone, for the nightly refresh
-      PLEXMONITOR_PORT: "8790"   # 8787-8799; pick one nothing else on the server uses
+      PLEXMONITOR_PORT: "8790"   # 8787-8799; change it only if something else on the server uses 8790
       PLEXMONITOR_BIND: 0.0.0.0  # 0.0.0.0 = every device at home can use the site; 127.0.0.1 = server only
       PLEXMONITOR_REFRESH_AT: "03:30"
     volumes:
-      - ./data:/data
+      - ./data:/data                      # settings, Plex sign-in, library pages, covers and logs
+      - /etc/localtime:/etc/localtime:ro  # the server's time zone, for the nightly refresh

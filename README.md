@@ -16,7 +16,7 @@ It runs on Windows 10 or 11 (64-bit), starts with Windows, keeps an icon by the 
 
 ## What you need
 
-- A Linux server with **Docker** and **Docker Compose**, on the same network as your Plex server
+- A Linux server or NAS with **Docker** and **Docker Compose** (or **Portainer**), on the same network as your Plex server
 - **SSH access** to that server, only if you need to change the Plex sign-in, server or libraries after the first setup
 - A **Plex account** that owns the Plex server (or has admin access to it)
 
@@ -30,28 +30,61 @@ To keep other devices off the site entirely, set `PLEXMONITOR_BIND` to `127.0.0.
 
 ## Install
 
+### The quick way: one command
+
+On the server, run:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mrpaulwasserman/plexmonitor-docker/main/install.sh | sh
+```
+
+It makes `~/plexmonitor`, picks a free port, starts PlexMonitor and prints a link such as `http://192.168.1.20:8790/setup`. Open that link in any browser at home, sign in with Plex, choose your server and libraries, and let it build. The first build downloads every cover, so a large library can take several minutes.
+
+Run the same command again any time to update PlexMonitor. Your settings, sign-in and library are kept.
+
+### With Portainer
+
+1. In Portainer, open **Stacks**, then **Add stack**. Name it `plexmonitor`.
+2. Paste this into the **Web editor**:
+
+   ```yaml
+   services:
+     plexmonitor:
+       image: ghcr.io/mrpaulwasserman/plexmonitor:latest
+       container_name: plexmonitor
+       restart: unless-stopped
+       network_mode: host
+       environment:
+         PLEXMONITOR_PORT: "8790"
+         PLEXMONITOR_BIND: 0.0.0.0
+         PLEXMONITOR_REFRESH_AT: "03:30"
+       volumes:
+         - plexmonitor-data:/data
+         - /etc/localtime:/etc/localtime:ro
+   volumes:
+     plexmonitor-data:
+   ```
+
+3. Click **Deploy the stack**, then open `http://<server>:8790/setup` in any browser at home.
+
+To update, open the stack and click **Update the stack** with **Re-pull image and redeploy** turned on. PlexMonitor's data lives in the Docker volume `plexmonitor-data`.
+
+### By hand
+
 1. On the server, make a folder and download the compose file into it:
 
    ```bash
-   mkdir ~/plexmonitor && cd ~/plexmonitor
+   mkdir -p ~/plexmonitor/data && cd ~/plexmonitor
    curl -fsSLO https://raw.githubusercontent.com/mrpaulwasserman/plexmonitor-docker/main/docker-compose.yml
    ```
 
-2. Edit `docker-compose.yml` if needed:
-   - `TZ`: your time zone, for the nightly refresh (for example `Europe/London`)
-   - `PLEXMONITOR_PORT`: a free port from 8787 to 8799 (default 8790)
-   - `user`: the output of `id -u`:`id -g` on the server, so the files in `./data` belong to you
-
-3. Start it:
+2. Start it. Nothing needs editing: PlexMonitor uses the server's time zone and runs as the owner of `data`. Change `PLEXMONITOR_PORT` only if something else uses port 8790.
 
    ```bash
    docker compose up -d
-   docker logs plexmonitor        # shows: PLEXMONITOR: http://localhost:8790/
    ```
 
-4. In any browser at home, open **http://&lt;server&gt;:8790/setup**. Sign in with Plex, choose your server and libraries, and let it build. The first build downloads every cover, so a large library can take several minutes. The server must be able to reach the Plex server.
-
-5. When it's done, the site is at `http://<server>:8790/site/` for any device on your network.
+3. In any browser at home, open **http://&lt;server&gt;:8790/setup**. Sign in with Plex, choose your server and libraries, and let it build.
 
 The library refreshes itself every night at 3:30 (server time). To refresh sooner, open **About** on the site and click **Refresh now**.
 
@@ -61,12 +94,13 @@ The library refreshes itself every night at 3:30 (server time). To refresh soone
 |---|---|---|
 | `PLEXMONITOR_PORT` | `8790` | Port to listen on (8787–8799) |
 | `PLEXMONITOR_BIND` | `0.0.0.0` in the compose file, `127.0.0.1` in the image | `0.0.0.0` lets every device at home use the site; `127.0.0.1` keeps it to the server (or an SSH tunnel) |
-| `PLEXMONITOR_REFRESH_AT` | `03:30` | Daily refresh time (server local time, from `TZ`); leave empty to turn it off |
-| `TZ` | `America/New_York` in the compose file | Time zone |
+| `PLEXMONITOR_REFRESH_AT` | `03:30` | Daily refresh time, in the server's time zone; leave empty to turn it off |
+| `TZ` | the server's time zone (from `/etc/localtime`) | Set it, for example `Europe/London`, only if the server's own time zone is wrong or `/etc/localtime` isn't mounted |
+| `PUID` / `PGID` | the owner of the data folder (`1000` for a new Docker volume) | The user PlexMonitor runs as; its files in the data folder belong to this user |
 
 ## Your data
 
-Everything PlexMonitor keeps is in `./data` next to the compose file:
+Everything PlexMonitor keeps is in `./data` next to the compose file (with Portainer, in the `plexmonitor-data` volume):
 
 - `data/.plex-reports`: settings and your Plex sign-in
 - `data/Plex Reports`: library pages, covers and logs
@@ -75,13 +109,15 @@ Back up that folder to keep everything, or delete it to start over. It holds you
 
 ## Update
 
+Run the install command again, or:
+
 ```bash
 cd ~/plexmonitor
 docker compose pull
 docker compose up -d
 ```
 
-Your `data` folder is kept.
+Your `data` folder is kept. With Portainer, update the stack with **Re-pull image and redeploy** turned on.
 
 ## Good to know
 
