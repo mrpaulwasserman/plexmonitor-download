@@ -12,22 +12,21 @@ You don't need Docker. Download the Windows installer instead:
 2. Run it. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**. The installer isn't code-signed.
 3. Follow the steps: sign in with Plex, choose your server and libraries, and let it build.
 
-It runs on Windows 10 or 11 (64-bit), starts with Windows, keeps an icon by the clock, and refreshes the library every night. To update, run a newer installer; your sign-in, settings and library are kept.
+It runs on Windows 10 or 11 (64-bit), starts with Windows, keeps an icon by the clock, and refreshes the library every night. The Windows app's site opens in a browser on that PC only; to use PlexMonitor from other devices at home, run it in Docker. To update, run a newer installer; your sign-in, settings and library are kept.
 
 ## What you need
 
 - A Linux server with **Docker** and **Docker Compose**, on the same network as your Plex server
-- **SSH access** to that server from your PC, for the one-time setup
+- **SSH access** to that server, only if you need to change the Plex sign-in, server or libraries after the first setup
 - A **Plex account** that owns the Plex server (or has admin access to it)
 
 ## How access works
 
-For safety, PlexMonitor answers **setup, Settings and Cleanup fixes only from a browser on the same machine**, so nobody else on your network can change your Plex. To keep that true in Docker:
+Everyone who can open the site at `http://<server>:8790/site/` can use **every tool**: Settings, Cleanup, collections, cover downloads and **Refresh now** (in **About**). There's no password, so anyone on your home network can change PlexMonitor's settings and, through Cleanup and collections, your Plex library. Other websites can't send changes, and your Plex token never reaches a browser.
 
-- the container uses **host networking**, so "the same machine" means the server, and
-- you open the setup page from your PC through an **SSH tunnel**, which makes your browser count as local.
+The **setup page** (`/setup`) is open to any browser until the first setup is done. After that, the Plex sign-in, server and library choices can only be changed on the server itself or through an SSH tunnel (see **Changing setup later**). Other devices see a short note instead.
 
-Other devices on your network can **view** the library site at `http://<server>:8790/site/`. They can't open setup or change anything. To turn viewing off, set `PLEXMONITOR_BIND` to `127.0.0.1`.
+To keep other devices off the site entirely, set `PLEXMONITOR_BIND` to `127.0.0.1`.
 
 ## Install
 
@@ -50,24 +49,18 @@ Other devices on your network can **view** the library site at `http://<server>:
    docker logs plexmonitor        # shows: PLEXMONITOR: http://localhost:8790/
    ```
 
-4. On your PC, open an SSH tunnel and leave that window open while you set up. Use the **same port number on both sides**:
+4. In any browser at home, open **http://&lt;server&gt;:8790/setup**. Sign in with Plex, choose your server and libraries, and let it build. The first build downloads every cover, so a large library can take several minutes. The server must be able to reach the Plex server.
 
-   ```bash
-   ssh -N -L 8790:127.0.0.1:8790 <user>@<server>
-   ```
+5. When it's done, the site is at `http://<server>:8790/site/` for any device on your network.
 
-5. Open **http://localhost:8790/setup** on your PC. Sign in with Plex, choose your server and libraries, and let it build. The first build downloads every cover, so a large library can take several minutes. Your PC and the server must both be able to reach the Plex server.
-
-6. When it's done, close the tunnel. The site stays at `http://<server>:8790/site/` for any device on your network.
-
-The library refreshes itself every night at 3:30 (server time).
+The library refreshes itself every night at 3:30 (server time). To refresh sooner, open **About** on the site and click **Refresh now**.
 
 ## Settings
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `PLEXMONITOR_PORT` | `8790` | Port to listen on (8787–8799) |
-| `PLEXMONITOR_BIND` | `0.0.0.0` in the compose file, `127.0.0.1` in the image | `0.0.0.0` lets other devices view the site; `127.0.0.1` keeps it server/tunnel only |
+| `PLEXMONITOR_BIND` | `0.0.0.0` in the compose file, `127.0.0.1` in the image | `0.0.0.0` lets every device at home use the site; `127.0.0.1` keeps it to the server (or an SSH tunnel) |
 | `PLEXMONITOR_REFRESH_AT` | `03:30` | Daily refresh time (server local time, from `TZ`); leave empty to turn it off |
 | `TZ` | `America/New_York` in the compose file | Time zone |
 
@@ -92,8 +85,8 @@ Your `data` folder is kept.
 
 ## Good to know
 
-- **No "Ask Claude to fix" in Docker.** The Cleanup page lists problems and lets you exclude items, but fixing them needs the Windows app or Claude Code.
-- **Changing settings later:** open the SSH tunnel again and use the site's **Settings** button from `http://localhost:8790/site/`.
-- **Logs:** `docker logs plexmonitor`, and the build logs in `data/Plex Reports/logs`.
+- **No "Ask Claude to fix" in Docker.** The Cleanup page lists problems and lets you exclude items; fixing them needs Claude Code on a Windows PC running PlexMonitor.
+- **Changing setup later** (Plex sign-in, server or libraries): on your PC, open an SSH tunnel with the same port on both sides, `ssh -N -L 8790:127.0.0.1:8790 <user>@<server>`, then open `http://localhost:8790/setup`. Close the tunnel when you're done.
+- **Logs:** open **About** on the site to read or download them, or run `docker logs plexmonitor`. They're also in `data/Plex Reports/logs`.
 
 PlexMonitor isn't affiliated with or endorsed by Plex, Inc.
