@@ -4,7 +4,7 @@ PlexMonitor turns your Plex Media Server into a library website: Movies, TV, Mus
 
 The image is published at **`ghcr.io/mrpaulwasserman/plexmonitor`**. It includes the built-in help videos.
 
-**New to PlexMonitor?** Read the [user guide](docs/USER-GUIDE.md): installing, setup, and how to use every page of the site.
+**New to PlexMonitor?** Read the [user guide](docs/USER-GUIDE.md): installing, setup, and how to use every page of the site. For a printable copy with screenshots, download the [Word version](https://github.com/mrpaulwasserman/plexmonitor-docker/raw/main/docs/PlexMonitor-User-Guide.docx).
 
 ## On Windows?
 
