@@ -4,6 +4,8 @@ PlexMonitor turns your Plex Media Server into a library website: Movies, TV, Mus
 
 This is the place to download it, for **Windows** or **Docker**, and to read the user guide.
 
+### ➡️ [Install on Windows](#-install-on-windows) &nbsp;&nbsp;|&nbsp;&nbsp; ➡️ [Install with Docker](#-install-with-docker)
+
 ## User guide
 
 - [Read it online](docs/USER-GUIDE.md): installing, setup, and how to use every page of the site.
@@ -20,7 +22,11 @@ Both run the same site. The difference is where it runs and who can reach it.
 | Ask Claude to fix (Cleanup) | Yes, if Claude Code is installed on that PC | No |
 | Installing | Run an installer | One command, or a Portainer stack |
 
-## Install on Windows
+---
+
+# 🪟 Install on Windows
+
+> **For a single Windows 10 or 11 PC.** Download one installer and run it.
 
 1. Go to the [latest release](https://github.com/mrpaulwasserman/plexmonitor-download/releases/latest) and download **PlexMonitor-Setup-&lt;version&gt;.exe** under **Assets**.
 2. Run it. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**. The installer isn't code-signed.
@@ -32,7 +38,11 @@ It runs on Windows 10 or 11 (64-bit), starts with Windows, keeps an icon by the 
 - **Change setup later:** right-click the PlexMonitor icon by the clock and choose **Settings and setup**.
 - **Uninstall:** Start menu > PlexMonitor > **Uninstall PlexMonitor**, or Windows **Settings > Apps**.
 
-## Install with Docker
+---
+
+# 🐳 Install with Docker
+
+> **For a Linux server or NAS that's always on.** Every device at home can use the site.
 
 The image is published at **`ghcr.io/mrpaulwasserman/plexmonitor`**. It includes the built-in help videos.
 
