@@ -1,6 +1,6 @@
 #!/bin/sh
 # Install or update PlexMonitor with Docker, in one step:
-#   curl -fsSL https://raw.githubusercontent.com/mrpaulwasserman/plexmonitor-docker/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/mrpaulwasserman/plexmonitor-download/main/install.sh | sh
 #
 # It makes ~/plexmonitor with a docker-compose.yml (nothing to edit: PlexMonitor uses the server's time zone and runs as
 # you), picks a free port from 8790 to 8799, starts PlexMonitor and prints the link to finish setting it up.

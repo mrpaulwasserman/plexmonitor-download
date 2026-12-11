@@ -1,28 +1,48 @@
-# PlexMonitor for Docker
+# PlexMonitor
 
-PlexMonitor turns your Plex Media Server into a library website: Movies, TV, Music and Audiobooks pages with covers, search and charts, a live **Now playing** view, your watch and listen history, and a Cleanup list of metadata problems. This repository has what you need to run it in Docker on a Linux server or NAS.
+PlexMonitor turns your Plex Media Server into a library website: Movies, TV, Music and Audiobooks pages with covers, search and charts, a live **Now playing** view, your watch and listen history, and a Cleanup list of metadata problems.
 
-The image is published at **`ghcr.io/mrpaulwasserman/plexmonitor`**. It includes the built-in help videos.
+This is the place to download it, for **Windows** or **Docker**, and to read the user guide.
 
-**New to PlexMonitor?** Read the [user guide](docs/USER-GUIDE.md): installing, setup, and how to use every page of the site. For a printable copy with screenshots, download the [Word version](https://github.com/mrpaulwasserman/plexmonitor-docker/raw/main/docs/PlexMonitor-User-Guide.docx).
+## User guide
 
-## On Windows?
+- [Read it online](docs/USER-GUIDE.md): installing, setup, and how to use every page of the site.
+- [Download the Word version](https://github.com/mrpaulwasserman/plexmonitor-download/raw/main/docs/PlexMonitor-User-Guide.docx): a printable copy with screenshots.
 
-You don't need Docker. Download the Windows installer instead:
+## Windows or Docker?
 
-1. Go to the [latest release](https://github.com/mrpaulwasserman/plexmonitor-docker/releases/latest) and download **PlexMonitor-Setup-&lt;version&gt;.exe** under **Assets**.
+Both run the same site. The difference is where it runs and who can reach it.
+
+| | Windows app | Docker (Linux server or NAS) |
+|---|---|---|
+| Best for | Trying PlexMonitor on your own PC | An always-on server everyone at home can use |
+| Who can open the site | A browser on the same PC only | Any device on your home network |
+| Ask Claude to fix (Cleanup) | Yes, if Claude Code is installed on that PC | No |
+| Installing | Run an installer | One command, or a Portainer stack |
+
+## Install on Windows
+
+1. Go to the [latest release](https://github.com/mrpaulwasserman/plexmonitor-download/releases/latest) and download **PlexMonitor-Setup-&lt;version&gt;.exe** under **Assets**.
 2. Run it. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**. The installer isn't code-signed.
 3. Follow the steps: sign in with Plex, choose your server and libraries, and let it build.
 
-It runs on Windows 10 or 11 (64-bit), starts with Windows, keeps an icon by the clock, and refreshes the library every night. The Windows app's site opens in a browser on that PC only; to use PlexMonitor from other devices at home, run it in Docker. To update, run a newer installer; your sign-in, settings and library are kept.
+It runs on Windows 10 or 11 (64-bit), starts with Windows, keeps an icon by the clock, and refreshes the library every night at 3:30 AM. Its site opens in a browser on that PC only; to use PlexMonitor from other devices at home, run it in Docker.
 
-## What you need
+- **Update:** run a newer installer and choose **Update**. Your sign-in, settings and library are kept.
+- **Change setup later:** right-click the PlexMonitor icon by the clock and choose **Settings and setup**.
+- **Uninstall:** Start menu > PlexMonitor > **Uninstall PlexMonitor**, or Windows **Settings > Apps**.
+
+## Install with Docker
+
+The image is published at **`ghcr.io/mrpaulwasserman/plexmonitor`**. It includes the built-in help videos.
+
+### What you need for Docker
 
 - A Linux server or NAS with **Docker** and **Docker Compose** (or **Portainer**), on the same network as your Plex server
 - **SSH access** to that server, only if you need to change the Plex sign-in, server or libraries after the first setup
 - A **Plex account** that owns the Plex server (or has admin access to it)
 
-## How access works
+### How access works
 
 Everyone who can open the site at `http://<server>:8790/site/` can use **every tool**: Settings, Cleanup, collections, cover downloads and **Refresh now** (in **About**). There's no password, so anyone on your home network can change PlexMonitor's settings and, through Cleanup and collections, your Plex library. Other websites can't send changes, and your Plex token never reaches a browser.
 
@@ -30,21 +50,21 @@ The **setup page** (`/setup`) is open to any browser until the first setup is do
 
 To keep other devices off the site entirely, set `PLEXMONITOR_BIND` to `127.0.0.1`.
 
-## Install
+### Install
 
-### The quick way: one command
+#### The quick way: one command
 
 On the server, run:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/mrpaulwasserman/plexmonitor-docker/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/mrpaulwasserman/plexmonitor-download/main/install.sh | sh
 ```
 
 It makes `~/plexmonitor`, picks a free port, starts PlexMonitor and prints a link such as `http://192.168.1.20:8790/setup`. Open that link in any browser at home, sign in with Plex, choose your server and libraries, and let it build. The first build downloads every cover, so a large library can take several minutes.
 
 Run the same command again any time to update PlexMonitor. Your settings, sign-in and library are kept.
 
-### With Portainer
+#### With Portainer
 
 1. In Portainer, open **Stacks**, then **Add stack**. Name it `plexmonitor`.
 2. Paste this into the **Web editor**:
@@ -71,13 +91,13 @@ Run the same command again any time to update PlexMonitor. Your settings, sign-i
 
 To update, open the stack and click **Update the stack** with **Re-pull image and redeploy** turned on. PlexMonitor's data lives in the Docker volume `plexmonitor-data`.
 
-### By hand
+#### By hand
 
 1. On the server, make a folder and download the compose file into it:
 
    ```bash
    mkdir -p ~/plexmonitor/data && cd ~/plexmonitor
-   curl -fsSLO https://raw.githubusercontent.com/mrpaulwasserman/plexmonitor-docker/main/docker-compose.yml
+   curl -fsSLO https://raw.githubusercontent.com/mrpaulwasserman/plexmonitor-download/main/docker-compose.yml
    ```
 
 2. Start it. Nothing needs editing: PlexMonitor uses the server's time zone and runs as the owner of `data`. Change `PLEXMONITOR_PORT` only if something else uses port 8790.
@@ -90,7 +110,7 @@ To update, open the stack and click **Update the stack** with **Re-pull image an
 
 The library refreshes itself every night at 3:30 (server time). To refresh sooner, open **About** on the site and click **Refresh now**.
 
-## Settings
+### Settings
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -100,7 +120,7 @@ The library refreshes itself every night at 3:30 (server time). To refresh soone
 | `TZ` | the server's time zone (from `/etc/localtime`) | Set it, for example `Europe/London`, only if the server's own time zone is wrong or `/etc/localtime` isn't mounted |
 | `PUID` / `PGID` | the owner of the data folder (`1000` for a new Docker volume) | The user PlexMonitor runs as; its files in the data folder belong to this user |
 
-## Your data
+### Your data
 
 Everything PlexMonitor keeps is in `./data` next to the compose file (with Portainer, in the `plexmonitor-data` volume):
 
@@ -109,7 +129,7 @@ Everything PlexMonitor keeps is in `./data` next to the compose file (with Porta
 
 Back up that folder to keep everything, or delete it to start over. It holds your Plex sign-in, so keep it private.
 
-## Update
+### Update
 
 Run the install command again, or:
 
@@ -121,7 +141,7 @@ docker compose up -d
 
 Your `data` folder is kept. With Portainer, update the stack with **Re-pull image and redeploy** turned on.
 
-## Good to know
+### Good to know
 
 - **No "Ask Claude to fix" in Docker.** The Cleanup page lists problems and lets you exclude items; fixing them needs Claude Code on a Windows PC running PlexMonitor.
 - **Changing setup later** (Plex sign-in, server or libraries): on your PC, open an SSH tunnel with the same port on both sides, `ssh -N -L 8790:127.0.0.1:8790 <user>@<server>`, then open `http://localhost:8790/setup`. Close the tunnel when you're done.

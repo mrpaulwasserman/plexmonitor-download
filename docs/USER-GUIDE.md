@@ -41,7 +41,7 @@ PlexMonitor only reads your library to build the site. It changes Plex only when
 
 ### Windows
 
-1. Download **PlexMonitor-Setup-&lt;version&gt;.exe** from the [latest release](https://github.com/mrpaulwasserman/plexmonitor-docker/releases/latest).
+1. Download **PlexMonitor-Setup-&lt;version&gt;.exe** from the [latest release](https://github.com/mrpaulwasserman/plexmonitor-download/releases/latest).
 2. Run it. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**. The installer isn't code-signed, which is why Windows warns.
 3. Click through the installer. It doesn't need admin rights. When it finishes, setup opens in your browser (see [First-time setup](#3-first-time-setup)).
 
@@ -52,7 +52,7 @@ The Windows app's site opens in a browser on that PC. To use PlexMonitor from ot
 On the server, run:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/mrpaulwasserman/plexmonitor-docker/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/mrpaulwasserman/plexmonitor-download/main/install.sh | sh
 ```
 
 It makes a `plexmonitor` folder in your home folder, picks a free port, starts PlexMonitor and prints a link such as `http://192.168.1.20:8790/setup`. Open that link in any browser at home.
@@ -208,11 +208,11 @@ Click **About** (the "i" button) to see:
 
 **PlexMonitor itself:**
 
-- **Windows:** download the newer installer from the [latest release](https://github.com/mrpaulwasserman/plexmonitor-docker/releases/latest) and run it. Choose **Update**. Your sign-in, settings and library are kept.
+- **Windows:** download the newer installer from the [latest release](https://github.com/mrpaulwasserman/plexmonitor-download/releases/latest) and run it. Choose **Update**. Your sign-in, settings and library are kept.
 - **Docker:** run the install command again:
 
   ```bash
-  curl -fsSL https://raw.githubusercontent.com/mrpaulwasserman/plexmonitor-docker/main/install.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/mrpaulwasserman/plexmonitor-download/main/install.sh | sh
   ```
 
   Or, in the `plexmonitor` folder, run `docker compose pull` and then `docker compose up -d`.
