@@ -1,0 +1,298 @@
+# PlexMonitor user guide
+
+PlexMonitor turns your Plex Media Server into a library website. It shows what's in your Movies, TV, Music and Audiobooks libraries, what's playing right now, who watched what, and anything in the library that needs tidying up. Everyone at home can browse it from a computer, phone or TV browser.
+
+This guide covers installing PlexMonitor, setting it up and using the site. For the technical details of the Docker image, see the [README](../README.md).
+
+## Contents
+
+1. [What you need](#1-what-you-need)
+2. [Installing](#2-installing)
+3. [First-time setup](#3-first-time-setup)
+4. [Getting around](#4-getting-around)
+5. [Overview](#5-overview)
+6. [Library pages](#6-library-pages)
+7. [Music and audiobook extras](#7-music-and-audiobook-extras)
+8. [Activity: now playing and history](#8-activity-now-playing-and-history)
+9. [Cleanup](#9-cleanup)
+10. [Collections and playlists](#10-collections-and-playlists)
+11. [Settings](#11-settings)
+12. [About, refreshes and logs](#12-about-refreshes-and-logs)
+13. [Keeping PlexMonitor up to date](#13-keeping-plexmonitor-up-to-date)
+14. [Who can do what](#14-who-can-do-what)
+15. [Changing setup later](#15-changing-setup-later)
+16. [Troubleshooting](#16-troubleshooting)
+17. [Privacy](#17-privacy)
+18. [Uninstalling](#18-uninstalling)
+
+---
+
+## 1. What you need
+
+- A **Plex Media Server**, and the Plex account that owns it (or has admin access to it).
+- One of these to run PlexMonitor on:
+  - a **Windows 10 or 11** PC (64-bit), or
+  - a **Linux server or NAS** with Docker (and, if you like, Portainer).
+- A web browser to use the site. Any modern browser works, on a computer, phone or tablet.
+
+PlexMonitor only reads your library to build the site. It changes Plex only when you ask it to, such as making a collection or fixing an item from the Cleanup list.
+
+## 2. Installing
+
+### Windows
+
+1. Download **PlexMonitor-Setup-&lt;version&gt;.exe** from the [latest release](https://github.com/mrpaulwasserman/plexmonitor-docker/releases/latest).
+2. Run it. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**. The installer isn't code-signed, which is why Windows warns.
+3. Click through the installer. It doesn't need admin rights. When it finishes, setup opens in your browser (see [First-time setup](#3-first-time-setup)).
+
+The Windows app's site opens in a browser on that PC. To use PlexMonitor from other devices at home, run it in Docker instead.
+
+### Docker: one command
+
+On the server, run:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mrpaulwasserman/plexmonitor-docker/main/install.sh | sh
+```
+
+It makes a `plexmonitor` folder in your home folder, picks a free port, starts PlexMonitor and prints a link such as `http://192.168.1.20:8790/setup`. Open that link in any browser at home.
+
+### Docker: Portainer
+
+In Portainer, open **Stacks**, then **Add stack**, paste the stack from the [README](../README.md#with-portainer) and click **Deploy the stack**. Then open `http://<your server>:8790/setup`.
+
+## 3. First-time setup
+
+Setup has three steps.
+
+1. **Sign in.** Click **Sign in with Plex**. A Plex page opens in a new tab; sign in there and approve PlexMonitor. Plex then brings you back, that tab closes, and setup carries on in the first tab.
+   - If you prefer, open **Use a Plex token instead** and paste a Plex token.
+2. **Choose libraries.** PlexMonitor finds your Plex server and lists its libraries. Untick any you don't want on the site. Home videos and personal libraries start unticked.
+3. **Build your library.** PlexMonitor reads your libraries and builds the site. On a large library this takes a few minutes. When it says **Installation complete**, click **Open my library**.
+
+**Covers** (posters and album art) are downloaded separately, because on a big library it can take an hour or more. Click **Download covers now** at the end of setup, or start it later from **Settings > Plex > Covers**. You can keep using the site while they download; a bar at the top shows the progress, and the page refreshes itself when it's done.
+
+## 4. Getting around
+
+The bar at the top of every page has:
+
+- **Tabs:** Overview, Movies, TV, Music, Audiobooks and Activity, plus Cleanup when it's turned on. On a phone, the tabs sit at the bottom of the screen.
+- **About** (the "i" button): the version, library details, **Refresh now** and the logs.
+- **Help videos** (the "?" button): seven short videos that walk through the site.
+- **Sound effects** (the speaker): turns the site's sounds on or off.
+- **Settings**: themes, pages and other options for the site.
+
+## 5. Overview
+
+The Overview page is the front page of your library:
+
+- **The colored bar** shows how the total play time splits between movies, TV, music and audiobooks. Click a color to jump to that library.
+- **A card for each library** shows its size, its top genres and more.
+- **The growth chart** shows how the library has grown over the years. Press **Play** to watch it fill up.
+- Further down are the **biggest import days** and a **health score** for each library.
+
+## 6. Library pages
+
+Movies, TV, Music and Audiobooks all work the same way.
+
+### Search
+
+Type in the search box at the top: part of a title, or a director, actor or studio. Suggestions appear as you type, both titles and ways to filter. Pick a suggestion such as **Director: Steven Spielberg**, and the whole page filters down: the counts, quick picks, charts and list all show just those titles.
+
+Press **/** on the keyboard to jump to the search box.
+
+### Quick picks
+
+Quick picks are one-click shortcuts under the search box, such as **Watched**, **Never watched**, **Added in the last week** and **Highest rated (8+)**. Each shows how many titles it matches.
+
+### Filters
+
+Click **Filters** for more control: ranges for year, runtime and rating, and genres (type in **Find a genre** to search them). The button shows how many titles match before you apply.
+
+Every filter shows as a chip. Click a chip's **X** to remove it, or **Clear all** to start over. Filters combine, so you can narrow things down step by step.
+
+### Charts
+
+The charts are clickable. Click a bar, such as **Comedy**, and the page filters to those titles. Click another, such as **2010s** in the decade chart, and you get comedies from the 2010s.
+
+### The list and details
+
+Below the charts is the full list.
+
+- Click a column heading to sort by it.
+- Switch between **Table** and **Grid** to see the list as rows or as covers.
+- Click a title to open its details: the cover, year, genre, network or studio, and more.
+- **Open in Plex** takes you straight to that title in Plex, ready to play.
+
+## 7. Music and audiobook extras
+
+**Audiobooks**
+
+- Quick picks include **short listens** (under five hours) and **long ones** (over twenty).
+- Click an author in **Top authors** to see every book by them.
+- The **Series** list keeps each series together, in order, with each book's number, so you always know which one comes next.
+
+**Music**
+
+- Browse by album or artist, or click a genre or artist in the charts.
+- The **Playlists** tab shows your Plex playlists.
+
+## 8. Activity: now playing and history
+
+The **Activity** tab has two parts.
+
+- **Now playing** shows what's playing on Plex right now and updates live. For each stream you see the title, who's watching, the device, progress and time left, and the technical details: whether it plays directly or is converted (transcoded), the quality and bitrate, and whether it's on your home network or away from home.
+- **Watch & listen history** lists every play Plex has recorded: who watched or listened, what, and when.
+
+## 9. Cleanup
+
+The **Cleanup** tab lists things in your library that need attention, grouped by type, such as:
+
+- possible duplicates
+- missing years, genres or ratings
+- albums Plex has split in two
+- playlists with missing tracks
+
+Each group shows how many items it has; click a group to open it. **Find it in Movies** (or TV, Music, Audiobooks) shows the item on its library page.
+
+What you can do with items:
+
+- **Exclude:** tick items that are fine the way they are, then click **Exclude**. They're hidden from the list.
+- **Ask Claude to fix them:** tick items, then click **Ask Claude to fix them**. Claude works on them in Plex; a banner shows it's working, those items are locked meanwhile, and a short note says what was fixed when it's done. For anything risky, such as deleting or merging files, Claude checks with you first.
+
+**Ask Claude to fix** appears only when [Claude Code](https://claude.com/claude-code) is installed and signed in on the Windows PC that runs PlexMonitor. It isn't available in Docker. Without it, Cleanup still lists the problems and lets you exclude items; a note on the page says so.
+
+To hide the Cleanup tab, click the **X** at its top right, or turn it off in **Settings > Pages**.
+
+## 10. Collections and playlists
+
+You can build Plex collections and playlists right from the site:
+
+1. Find what you want with search or filters, for example every James Bond movie.
+2. Tick the titles you want, or tick the box at the top of the list to pick the whole page.
+3. A bar at the bottom counts what you've picked. Click **Add to collection**.
+4. Pick an existing collection (they're listed with their covers and sizes), or type a new name and click **Create**.
+
+PlexMonitor adds the titles to that collection in Plex and tells you when it's done. On the Music page it builds a Plex **playlist** from the albums you pick.
+
+## 11. Settings
+
+Click **Settings** at the top. Changes apply to the site for everyone who uses it. Click **Save** to keep them, or **Cancel** to put everything back.
+
+| Section | What's in it |
+|---|---|
+| **General** | **Theme** (Retro VHS, Arcade Cabinet, Drive-In, Comic Book and more; Holiday changes with the seasons). With the Theme list selected, the up and down arrow keys preview each one. **Color scheme**, **Light or dark**, how play time is shown (hours, days, months or years), and **Extras** such as confetti and sound effects. |
+| **Plex** | **Covers**: download missing covers, or download a library's covers again. **Open in Plex button**: open titles in the Plex web app (app.plex.tv), on your own Plex address, or hide the button. |
+| **Pages** | Which tabs people can see, and which sections each page shows. Turn the **Cleanup** tab on or off here. |
+| **Quick picks** | Which shortcuts appear on each library page. |
+
+Your own choices of sound on or off, recent searches and similar small things are kept in your browser only.
+
+## 12. About, refreshes and logs
+
+Click **About** (the "i" button) to see:
+
+- the **version** of PlexMonitor
+- the Plex server, libraries and number of titles
+- when the library was last updated, and the nightly refresh time
+- how many covers haven't been downloaded yet
+- whether **Ask Claude to fix** is available
+
+**Refresh now** reads your Plex libraries again straight away, so new additions show up without waiting for the nightly refresh. A bar at the top of the page shows its progress. If a refresh is already running, About says so.
+
+**Logs** lists PlexMonitor's logs: one for each library refresh, and the program log. Click one to read it, or **Download** it to send to someone helping you. Plex tokens and email addresses are hidden in the logs. On Windows, right-clicking the PlexMonitor icon by the clock also gives you **Open logs folder**, **Refresh PlexMonitor library and covers** and **Download missing covers**.
+
+## 13. Keeping PlexMonitor up to date
+
+**Your library** refreshes by itself every night at 3:30 AM (the server's time). Use **About > Refresh now** to refresh sooner.
+
+**PlexMonitor itself:**
+
+- **Windows:** download the newer installer from the [latest release](https://github.com/mrpaulwasserman/plexmonitor-docker/releases/latest) and run it. Choose **Update**. Your sign-in, settings and library are kept.
+- **Docker:** run the install command again:
+
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/mrpaulwasserman/plexmonitor-docker/main/install.sh | sh
+  ```
+
+  Or, in the `plexmonitor` folder, run `docker compose pull` and then `docker compose up -d`.
+- **Portainer:** open the stack and click **Update the stack** with **Re-pull image and redeploy** turned on.
+
+## 14. Who can do what
+
+PlexMonitor has no logins or passwords.
+
+- **Everyone who can open the site** can use every page and tool: search, Activity, Cleanup, collections, Settings, cover downloads and **Refresh now**.
+- **The setup page** is open to any browser until the first setup is done. After that, the Plex sign-in, server and library choices can only be changed on the computer PlexMonitor runs on. Other devices see a short "already set up" note.
+- **Other websites** can't send changes to PlexMonitor, and your Plex token never reaches a browser.
+
+Because there's no password, anyone on your home Wi-Fi can change PlexMonitor's settings and, through Cleanup and collections, your Plex library. If you have guests, consider putting them on your router's guest network.
+
+**Who can open the site at all:**
+
+- **Windows app:** only a browser on the same PC.
+- **Docker:** any device on your home network, at `http://<your server>:8790/site/`. To keep it to the server only, set `PLEXMONITOR_BIND` to `127.0.0.1` in the compose file.
+
+PlexMonitor isn't reachable from the internet unless you set that up yourself on your router, which isn't recommended.
+
+## 15. Changing setup later
+
+To sign in to Plex again, switch servers or change which libraries are included:
+
+- **Windows:** right-click the PlexMonitor icon by the clock and choose **Settings and setup**, or use the setup shortcut in Start menu > PlexMonitor.
+- **Docker:** setup only opens on the server itself. From your PC, open an SSH tunnel to the server, using the same port on both sides:
+
+  ```bash
+  ssh -N -L 8790:127.0.0.1:8790 <user>@<your server>
+  ```
+
+  Then open `http://localhost:8790/setup` on your PC. Close the tunnel when you're done.
+
+## 16. Troubleshooting
+
+**"This site can't be reached" from another device (Windows app).**
+The Windows app only answers on its own PC. Use the browser on that PC, or run PlexMonitor in Docker to use it from other devices.
+
+**"This site can't be reached" (Docker).**
+Check the container is running with `docker ps`, and that you're using the right port: `docker logs plexmonitor` shows it.
+
+**"Getting your library ready".**
+PlexMonitor has just started and is still connecting to Plex. The page reloads itself every few seconds.
+
+**"PlexMonitor is already set up" when you open `/setup`.**
+Setup is locked after the first setup. See [Changing setup later](#15-changing-setup-later).
+
+**The browser says "Not secure".**
+PlexMonitor uses plain HTTP on your home network, so browsers show this label. No passwords are typed into PlexMonitor: the Plex sign-in happens on Plex's own, secure page.
+
+**New titles don't show up.**
+Use **About > Refresh now**, or wait for the nightly refresh.
+
+**Covers are missing.**
+Start a download from **Settings > Plex > Covers**. Big libraries can take an hour or more.
+
+**Ask Claude to fix isn't there.**
+It needs Claude Code installed and signed in on the Windows PC that runs PlexMonitor. It isn't available in Docker.
+
+**Sign-in stopped working** (for example after changing your Plex password).
+Sign in again from setup. See [Changing setup later](#15-changing-setup-later).
+
+**Something else went wrong.**
+Open **About > Logs**, find the newest log and click **Download**. Share it when you ask for help: Plex tokens and email addresses are already hidden in it.
+
+## 17. Privacy
+
+- Your Plex sign-in is saved only on the computer that runs PlexMonitor:
+  - Windows: `%USERPROFILE%\.plex-reports\`
+  - Docker: `data/.plex-reports` in the `plexmonitor` folder
+- The library site never contains your Plex token, server address or file paths.
+- PlexMonitor talks to your Plex server, plex.tv (to sign in), Audible's public catalog (for audiobook series) and Wikidata (for movie box office figures). It downloads public lists from them and matches them on your computer; your library itself isn't sent anywhere.
+
+## 18. Uninstalling
+
+- **Windows:** Start menu > PlexMonitor > **Uninstall PlexMonitor**, or Windows Settings > Apps. It asks whether to also remove your library files and Plex sign-in; choose **No** to keep them for a later reinstall.
+- **Docker:** in the `plexmonitor` folder, run `docker compose down`. Then delete the folder to remove your settings, sign-in and library. With Portainer, remove the stack and then the `plexmonitor-data` volume.
+
+---
+
+PlexMonitor isn't affiliated with or endorsed by Plex, Inc.
