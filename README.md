@@ -4,6 +4,16 @@ PlexMonitor turns your Plex Media Server into a library website: Movies, TV, Mus
 
 The image is published at **`ghcr.io/mrpaulwasserman/plexmonitor`**. It includes the built-in help videos.
 
+## On Windows?
+
+You don't need Docker. Download the Windows installer instead:
+
+1. Go to the [latest release](https://github.com/mrpaulwasserman/plexmonitor-docker/releases/latest) and download **PlexMonitor-Setup-&lt;version&gt;.exe** under **Assets**.
+2. Run it. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**. The installer isn't code-signed.
+3. Follow the steps: sign in with Plex, choose your server and libraries, and let it build.
+
+It runs on Windows 10 or 11 (64-bit), starts with Windows, keeps an icon by the clock, and refreshes the library every night. To update, run a newer installer; your sign-in, settings and library are kept.
+
 ## What you need
 
 - A Linux server with **Docker** and **Docker Compose**, on the same network as your Plex server
