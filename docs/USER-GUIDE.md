@@ -146,6 +146,13 @@ The **Activity** tab has two parts.
 - **Now playing** shows what's playing on Plex right now and updates live. For each stream you see the title, who's watching, the device, progress and time left, and the technical details: whether it plays directly or is converted (transcoded), the quality and bitrate, and whether it's on your home network or away from home.
 - **Watch & listen history** lists every play Plex has recorded: who watched or listened, what, and when.
 
+In the history:
+
+- **Time range:** the last day, 7, 30 or 90 days, 12 months, all time, or a single year. With **Last 1 day**, the **Over time** chart shows one bar per hour.
+- **Filters:** turn libraries on or off, and pick one person or one platform. The tiles, charts and lists all follow what you've chosen. **Reset filters** puts them back.
+- **Views:** Over time, Calendar, Time of day, Top titles, People, Devices, Binges and Recent.
+- **People:** shows everyone, or only the person you picked. Click a person to see their own plays in the **Recent** view, with the same filters.
+
 ## 9. Cleanup
 
 The **Cleanup** tab lists things in your library that need attention, grouped by type, such as:
@@ -189,8 +196,19 @@ Click **Settings** at the top. Changes apply to the site for everyone who uses i
 | **Plex** | **Covers**: download missing covers, or download a library's covers again. **Open in Plex button**: open titles in the Plex web app (app.plex.tv), on your own Plex address, or hide the button. |
 | **Pages** | Which tabs people can see, and which sections each page shows. Turn the **Cleanup** tab on or off here. |
 | **Quick picks** | Which shortcuts appear on each library page. |
-| **Schedule** | How often the library refreshes: every day at a time, every so many minutes, hours or days (no more often than every 15 minutes), or off. It shows when the next refresh is due, and **Refresh now** starts one straight away. |
-| **TMDB** | Paste your free TMDB **API Read Access Token** here (**Show me step by step how to get a token** walks you through it). With it, **Ask Claude to fix** looks up missing descriptions, covers, years and genres for movies and TV shows on TMDB. The token is kept on the PlexMonitor computer only. |
+| **Refresh Schedule** | How often the library refreshes: every day at a time, every so many minutes, hours or days (no more often than every 15 minutes), or off. It shows when the next refresh is due, and **Refresh now** starts one straight away. |
+| **Lookups** | Optional free lookup services that **Ask Claude to fix** can use to clean up your Plex data. Each has a card: click **Add key** (or **Add token**), paste the key from your free account and click **Check and save**. **Show me step by step how to get a key** walks you through signing up. **Change** and **Remove** are there once a key is saved. Keys are kept on the PlexMonitor computer only. See the list below. |
+
+**Save** keeps every tab's changes at once, including a new refresh schedule. If you close Settings with **Cancel**, the **X** or Esc after changing something, it asks whether to save first.
+
+The lookup services on the **Lookups** tab:
+
+| Service | What it adds | Key |
+|---|---|---|
+| **TMDB** | Descriptions, covers, years and genres for movies and TV shows | API Read Access Token |
+| **Fanart.tv** | Covers for movies, TV shows and music albums | Personal API key |
+| **OMDb** | IMDb audience ratings, plots, years and genres for movies and TV shows (about 1,000 lookups a day) | API key, e-mailed to you; click the activation link in the e-mail before pasting it |
+| **Discogs** | Album years, genres, styles and covers | Personal access token |
 
 Your own choices of sound on or off, recent searches and similar small things are kept in your browser only.
 
@@ -204,13 +222,13 @@ Click **About** (the "i" button) to see:
 - how many covers haven't been downloaded yet
 - whether **Ask Claude to fix** is available
 
-To refresh straight away, use **Settings > Schedule > Refresh now**. It reads your Plex libraries again, so new additions show up without waiting for the next scheduled refresh. A bar at the top of the page shows its progress. If a refresh is already running, About says so.
+To refresh straight away, use **Settings > Refresh Schedule > Refresh now**. It reads your Plex libraries again, so new additions show up without waiting for the next scheduled refresh. A bar at the top of the page shows its progress. If a refresh is already running, About says so.
 
-**Logs** lists PlexMonitor's logs: one for each library refresh, and the program log. Click one to read it, or **Download** it to send to someone helping you. Plex tokens and email addresses are hidden in the logs. On Windows, right-clicking the PlexMonitor icon by the clock also gives you **Open logs folder**, **Refresh PlexMonitor library and covers** and **Download missing covers**.
+**Logs** lists PlexMonitor's two logs: the **Library log**, with every library refresh one after another (it also says how the last one ended), and the **Program log**, with startups and any problems. Newest lines are at the bottom, and each log keeps its newest 25 MB, dropping the oldest lines as it grows. Click one to read it, or **Download** it to send to someone helping you. Plex tokens and email addresses are hidden in the logs. On Windows, right-clicking the PlexMonitor icon by the clock also gives you **Open logs folder**, **Refresh PlexMonitor library and covers** and **Download missing covers**.
 
 ## 13. Keeping PlexMonitor up to date
 
-**Your library** refreshes by itself on the schedule in **Settings > Schedule** (every day at 3:30 AM to start, in the PlexMonitor computer's time). Use **Refresh now** on that tab to refresh sooner. On Windows the schedule runs while PlexMonitor is running, which it is from sign-in; a refresh missed while the PC was off runs once when it's back.
+**Your library** refreshes by itself on the schedule in **Settings > Refresh Schedule** (every day at 3:30 AM to start, in the PlexMonitor computer's time). Use **Refresh now** on that tab to refresh sooner. On Windows the schedule runs while PlexMonitor is running, which it is from sign-in; a refresh missed while the PC was off runs once when it's back.
 
 **PlexMonitor itself:**
 
@@ -272,7 +290,7 @@ Setup is locked after the first setup. See [Changing setup later](#15-changing-s
 PlexMonitor uses plain HTTP on your home network, so browsers show this label. No passwords are typed into PlexMonitor: the Plex sign-in happens on Plex's own, secure page.
 
 **New titles don't show up.**
-Use **Settings > Schedule > Refresh now**, or wait for the next scheduled refresh.
+Use **Settings > Refresh Schedule > Refresh now**, or wait for the next scheduled refresh.
 
 **Covers are missing.**
 Start a download from **Settings > Plex > Covers**. Big libraries can take an hour or more.
@@ -284,7 +302,7 @@ It needs Claude Code installed and signed in on the Windows PC that runs PlexMon
 Sign in again from setup. See [Changing setup later](#15-changing-setup-later).
 
 **Something else went wrong.**
-Open **About > Logs**, find the newest log and click **Download**. Share it when you ask for help: Plex tokens and email addresses are already hidden in it.
+Open **About > Logs**, open the **Library log** or **Program log** and click **Download**. Share it when you ask for help: Plex tokens and email addresses are already hidden in it.
 
 ## 17. Privacy
 
@@ -292,7 +310,7 @@ Open **About > Logs**, find the newest log and click **Download**. Share it when
   - Windows: `%USERPROFILE%\.plex-reports\`
   - Docker: `data/.plex-reports` in the `plexmonitor` folder
 - The library site never contains your Plex token, server address or file paths.
-- PlexMonitor talks to your Plex server, plex.tv (to sign in), Audible's public catalog (for audiobook series) and Wikidata (for movie box office figures). It downloads public lists from them and matches them on your computer; your library itself isn't sent anywhere.
+- PlexMonitor talks to your Plex server, plex.tv (to sign in), Audible's public catalog (for audiobook series), Wikidata (for movie box office figures), and any lookup services you've added a key for on the **Lookups** tab (TMDB, Fanart.tv, OMDb, Discogs). It downloads public lists from them and matches them on your computer; your library itself isn't sent anywhere.
 
 ## 18. Uninstalling
 

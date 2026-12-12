@@ -118,7 +118,7 @@ To update, open the stack and click **Update the stack** with **Re-pull image an
 
 3. In any browser at home, open **http://&lt;server&gt;:8790/setup**. Sign in with Plex, choose your server and libraries, and let it build.
 
-The library refreshes itself every day at 3:30 AM (server time) to start. Change how often in **Settings > Schedule**: every day at a time, every so many minutes, hours or days, or off. To refresh sooner, click **Refresh now** there.
+The library refreshes itself every day at 3:30 AM (server time) to start. Change how often in **Settings > Refresh Schedule**: every day at a time, every so many minutes, hours or days, or off. To refresh sooner, click **Refresh now** there.
 
 ### Settings
 
@@ -126,7 +126,7 @@ The library refreshes itself every day at 3:30 AM (server time) to start. Change
 |---|---|---|
 | `PLEXMONITOR_PORT` | `8790` | Port to listen on (8787–8799) |
 | `PLEXMONITOR_BIND` | `0.0.0.0` in the compose file, `127.0.0.1` in the image | `0.0.0.0` lets every device at home use the site; `127.0.0.1` keeps it to the server (or an SSH tunnel) |
-| `PLEXMONITOR_REFRESH_AT` | `03:30` | The starting refresh schedule: every day at this time, in the server's time zone; empty starts with it off. Once a schedule is saved in **Settings > Schedule**, that one is used instead |
+| `PLEXMONITOR_REFRESH_AT` | `03:30` | The starting refresh schedule: every day at this time, in the server's time zone; empty starts with it off. Once a schedule is saved in **Settings > Refresh Schedule**, that one is used instead |
 | `TZ` | the server's time zone (from `/etc/localtime`) | Set it, for example `Europe/London`, only if the server's own time zone is wrong or `/etc/localtime` isn't mounted |
 | `PUID` / `PGID` | the owner of the data folder (`1000` for a new Docker volume) | The user PlexMonitor runs as; its files in the data folder belong to this user |
 
