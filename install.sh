@@ -68,7 +68,7 @@ services:
     environment:
       PLEXMONITOR_PORT: "$PORT"
       PLEXMONITOR_BIND: 0.0.0.0           # 0.0.0.0 = every device at home can use the site; 127.0.0.1 = this server only
-      PLEXMONITOR_REFRESH_AT: "03:30"     # the nightly library refresh, in this server's time zone
+      PLEXMONITOR_REFRESH_AT: "03:30"     # the starting refresh time (change it in Settings > Schedule), in this server's time zone
     volumes:
       - ./data:/data                      # settings, Plex sign-in, library pages, covers and logs
       - /etc/localtime:/etc/localtime:ro  # this server's time zone

@@ -77,7 +77,7 @@ Setup has three steps.
 The bar at the top of every page has:
 
 - **Tabs:** Overview, Movies, TV, Music, Audiobooks and Activity, plus Cleanup when it's turned on. On a phone, the tabs sit at the bottom of the screen.
-- **About** (the "i" button): the version, library details, **Refresh now** and the logs.
+- **About** (the "i" button): the version, library details, the refresh schedule and the logs.
 - **Help videos** (the "?" button): seven short videos that walk through the site.
 - **Sound effects** (the speaker): turns the site's sounds on or off.
 - **Settings**: themes, pages and other options for the site.
@@ -115,6 +115,8 @@ Every filter shows as a chip. Click a chip's **X** to remove it, or **Clear all*
 
 The charts are clickable. Click a bar, such as **Comedy**, and the page filters to those titles. Click another, such as **2010s** in the decade chart, and you get comedies from the 2010s.
 
+When you have more than one movie or TV library, **By library** shows how many titles each one holds; click a bar to see just that library.
+
 ### The list and details
 
 Below the charts is the full list.
@@ -148,7 +150,7 @@ The **Activity** tab has two parts.
 
 The **Cleanup** tab lists things in your library that need attention, grouped by type, such as:
 
-- possible duplicates
+- possible duplicates, and copies kept at different resolutions (a 4K and a 1080p, say)
 - missing years, genres or ratings
 - albums Plex has split in two
 - playlists with missing tracks
@@ -161,6 +163,8 @@ What you can do with items:
 - **Ask Claude to fix them:** tick items, then click **Ask Claude to fix them**. Claude works on them in Plex; a banner shows it's working, those items are locked meanwhile, and a short note says what was fixed when it's done. For anything risky, such as deleting or merging files, Claude checks with you first.
 
 **Ask Claude to fix** appears only when [Claude Code](https://claude.com/claude-code) is installed and signed in on the Windows PC that runs PlexMonitor. It isn't available in Docker. Without it, Cleanup still lists the problems and lets you exclude items; a note on the page says so.
+
+Keeping a 4K and a 1080p copy on purpose? Tick **Hide copies kept at different resolutions** at the top of Cleanup to hide those items. Copies at the same resolution are still listed. **Ask Claude to fix** leaves these items alone.
 
 To hide the Cleanup tab, click the **X** at its top right, or turn it off in **Settings > Pages**.
 
@@ -185,6 +189,8 @@ Click **Settings** at the top. Changes apply to the site for everyone who uses i
 | **Plex** | **Covers**: download missing covers, or download a library's covers again. **Open in Plex button**: open titles in the Plex web app (app.plex.tv), on your own Plex address, or hide the button. |
 | **Pages** | Which tabs people can see, and which sections each page shows. Turn the **Cleanup** tab on or off here. |
 | **Quick picks** | Which shortcuts appear on each library page. |
+| **Schedule** | How often the library refreshes: every day at a time, every so many minutes, hours or days (no more often than every 15 minutes), or off. It shows when the next refresh is due, and **Refresh now** starts one straight away. |
+| **TMDB** | Paste your free TMDB **API Read Access Token** here (**Show me step by step how to get a token** walks you through it). With it, **Ask Claude to fix** looks up missing descriptions, covers, years and genres for movies and TV shows on TMDB. The token is kept on the PlexMonitor computer only. |
 
 Your own choices of sound on or off, recent searches and similar small things are kept in your browser only.
 
@@ -194,17 +200,17 @@ Click **About** (the "i" button) to see:
 
 - the **version** of PlexMonitor
 - the Plex server, libraries and number of titles
-- when the library was last updated, and the nightly refresh time
+- when the library was last updated, the refresh schedule and when the next refresh is due
 - how many covers haven't been downloaded yet
 - whether **Ask Claude to fix** is available
 
-**Refresh now** reads your Plex libraries again straight away, so new additions show up without waiting for the nightly refresh. A bar at the top of the page shows its progress. If a refresh is already running, About says so.
+To refresh straight away, use **Settings > Schedule > Refresh now**. It reads your Plex libraries again, so new additions show up without waiting for the next scheduled refresh. A bar at the top of the page shows its progress. If a refresh is already running, About says so.
 
 **Logs** lists PlexMonitor's logs: one for each library refresh, and the program log. Click one to read it, or **Download** it to send to someone helping you. Plex tokens and email addresses are hidden in the logs. On Windows, right-clicking the PlexMonitor icon by the clock also gives you **Open logs folder**, **Refresh PlexMonitor library and covers** and **Download missing covers**.
 
 ## 13. Keeping PlexMonitor up to date
 
-**Your library** refreshes by itself every night at 3:30 AM (the server's time). Use **About > Refresh now** to refresh sooner.
+**Your library** refreshes by itself on the schedule in **Settings > Schedule** (every day at 3:30 AM to start, in the PlexMonitor computer's time). Use **Refresh now** on that tab to refresh sooner. On Windows the schedule runs while PlexMonitor is running, which it is from sign-in; a refresh missed while the PC was off runs once when it's back.
 
 **PlexMonitor itself:**
 
@@ -266,7 +272,7 @@ Setup is locked after the first setup. See [Changing setup later](#15-changing-s
 PlexMonitor uses plain HTTP on your home network, so browsers show this label. No passwords are typed into PlexMonitor: the Plex sign-in happens on Plex's own, secure page.
 
 **New titles don't show up.**
-Use **About > Refresh now**, or wait for the nightly refresh.
+Use **Settings > Schedule > Refresh now**, or wait for the next scheduled refresh.
 
 **Covers are missing.**
 Start a download from **Settings > Plex > Covers**. Big libraries can take an hour or more.

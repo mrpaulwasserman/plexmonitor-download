@@ -16,4 +16,4 @@ services:
       PLEXMONITOR_REFRESH_AT: "03:30"
     volumes:
       - ./data:/data                      # settings, Plex sign-in, library pages, covers and logs
-      - /etc/localtime:/etc/localtime:ro  # the server's time zone, for the nightly refresh
+      - /etc/localtime:/etc/localtime:ro  # the server's time zone, for the refresh schedule

@@ -32,7 +32,7 @@ Both run the same site. The difference is where it runs and who can reach it.
 2. Run it. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**. The installer isn't code-signed.
 3. Follow the steps: sign in with Plex, choose your server and libraries, and let it build.
 
-It runs on Windows 10 or 11 (64-bit), starts with Windows, keeps an icon by the clock, and refreshes the library every night at 3:30 AM. Its site opens in a browser on that PC only; to use PlexMonitor from other devices at home, run it in Docker.
+It runs on Windows 10 or 11 (64-bit), starts with Windows, keeps an icon by the clock, and refreshes the library on a schedule you set (every day at 3:30 AM to start). Its site opens in a browser on that PC only; to use PlexMonitor from other devices at home, run it in Docker.
 
 - **Update:** run a newer installer and choose **Update**. Your sign-in, settings and library are kept.
 - **Change setup later:** right-click the PlexMonitor icon by the clock and choose **Settings and setup**.
@@ -54,7 +54,7 @@ The image is published at **`ghcr.io/mrpaulwasserman/plexmonitor`**. It includes
 
 ### How access works
 
-Everyone who can open the site at `http://<server>:8790/site/` can use **every tool**: Settings, Cleanup, collections, cover downloads and **Refresh now** (in **About**). There's no password, so anyone on your home network can change PlexMonitor's settings and, through Cleanup and collections, your Plex library. Other websites can't send changes, and your Plex token never reaches a browser.
+Everyone who can open the site at `http://<server>:8790/site/` can use **every tool**: Settings, Cleanup, collections, cover downloads, the refresh schedule and **Refresh now**. There's no password, so anyone on your home network can change PlexMonitor's settings and, through Cleanup and collections, your Plex library. Other websites can't send changes, and your Plex token never reaches a browser.
 
 The **setup page** (`/setup`) is open to any browser until the first setup is done. After that, the Plex sign-in, server and library choices can only be changed on the server itself or through an SSH tunnel (see **Changing setup later**). Other devices see a short note instead.
 
@@ -118,7 +118,7 @@ To update, open the stack and click **Update the stack** with **Re-pull image an
 
 3. In any browser at home, open **http://&lt;server&gt;:8790/setup**. Sign in with Plex, choose your server and libraries, and let it build.
 
-The library refreshes itself every night at 3:30 (server time). To refresh sooner, open **About** on the site and click **Refresh now**.
+The library refreshes itself every day at 3:30 AM (server time) to start. Change how often in **Settings > Schedule**: every day at a time, every so many minutes, hours or days, or off. To refresh sooner, click **Refresh now** there.
 
 ### Settings
 
@@ -126,7 +126,7 @@ The library refreshes itself every night at 3:30 (server time). To refresh soone
 |---|---|---|
 | `PLEXMONITOR_PORT` | `8790` | Port to listen on (8787–8799) |
 | `PLEXMONITOR_BIND` | `0.0.0.0` in the compose file, `127.0.0.1` in the image | `0.0.0.0` lets every device at home use the site; `127.0.0.1` keeps it to the server (or an SSH tunnel) |
-| `PLEXMONITOR_REFRESH_AT` | `03:30` | Daily refresh time, in the server's time zone; leave empty to turn it off |
+| `PLEXMONITOR_REFRESH_AT` | `03:30` | The starting refresh schedule: every day at this time, in the server's time zone; empty starts with it off. Once a schedule is saved in **Settings > Schedule**, that one is used instead |
 | `TZ` | the server's time zone (from `/etc/localtime`) | Set it, for example `Europe/London`, only if the server's own time zone is wrong or `/etc/localtime` isn't mounted |
 | `PUID` / `PGID` | the owner of the data folder (`1000` for a new Docker volume) | The user PlexMonitor runs as; its files in the data folder belong to this user |
 
