@@ -142,7 +142,7 @@ To change genres on many titles at once, tick them in the list (**Make a collect
 
 At the bottom of each library page, after **Fun facts**, are the big stats for the whole library:
 
-- **Year in Review:** a swipeable story for each year, for everyone or one person: hours, top title, top genre, longest binge, busiest day and a "personality".
+- **Year in Review:** a premiere night show for each year, for everyone or one person. Press **Start the show**: the curtains open, the year's covers spin in 3D, awards such as most played, binge of the year and biggest fan come out of gold envelopes, and the end credits roll. **Skip to the awards**, **Next** and **Stop** (or the right arrow and Esc keys) move it along.
 - **Binge detector**, **Rewatch champions** and **Devices** (with the most streams at once), from the watch history.
 - **Records**, **Director and actor leaderboards**, **Ratings vs. plays** (hidden gems and guilty pleasures), **Genre DNA** and **Storage efficiency**.
 - TV adds **Fastest finish** and a **Hall of Shame** of shows given up on; audiobooks show **Series completeness**.
@@ -217,6 +217,7 @@ Click **Settings** at the top. Changes apply to the site for everyone who uses i
 | Section | What's in it |
 |---|---|
 | **General** | **Theme** (Retro VHS, Arcade Cabinet, Drive-In, Comic Book and more; Holiday changes with the seasons). With the Theme list selected, the up and down arrow keys preview each one. **Color scheme**, **Light or dark**, how play time is shown (hours, days, months or years), and **Extras** such as confetti and sound effects. |
+| **Libraries** | PlexMonitor only. Every Plex library with a tick box. Untick one, such as a demo library added by mistake, and click **Save and update the site**: the site rebuilds without it, with its covers and watch history. Tick it again to bring it back. Nothing in Plex changes. |
 | **Plex** | **Covers**: download missing covers, or download a library's covers again. **Open in Plex button**: open titles in the Plex web app (app.plex.tv), on your own Plex address, or hide the button. |
 | **Pages** | Which tabs people can see, and which sections each page shows. Turn the **Cleanup** tab on or off here. |
 | **Quick picks** | Which shortcuts appear on each library page. |
@@ -287,7 +288,7 @@ PlexMonitor isn't reachable from the internet unless you set that up yourself on
 
 ## 15. Changing setup later
 
-To sign in to Plex again, switch servers or change which libraries are included:
+To switch libraries on or off, use **Settings > Libraries**; no setup needed. To sign in to Plex again or switch servers:
 
 - **Windows:** right-click the PlexMonitor icon by the clock and choose **Settings and setup**, or use the setup shortcut in Start menu > PlexMonitor.
 - **Docker:** setup only opens on the server itself. From your PC, open an SSH tunnel to the server, using the same port on both sides:
