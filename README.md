@@ -4,7 +4,7 @@ PlexMonitor turns your Plex Media Server into a library website: Movies, TV, Mus
 
 This is the place to download it, for **Windows** or **Docker**, and to read the user guide.
 
-**Current version: [1.0.7](https://github.com/mrpaulwasserman/plexmonitor-download/releases/tag/v1.0.7)** (what's new is in the release notes)
+**Current version: [1.0.8](https://github.com/mrpaulwasserman/plexmonitor-download/releases/tag/v1.0.8)** (what's new is in the release notes)
 
 ### ➡️ [Install on Windows](#-install-on-windows) &nbsp;&nbsp;|&nbsp;&nbsp; ➡️ [Install with Docker](#-install-with-docker)
 
@@ -92,6 +92,7 @@ Run the same command again any time to update PlexMonitor. Your settings, sign-i
          PLEXMONITOR_PORT: "8790"
          PLEXMONITOR_BIND: 0.0.0.0
          PLEXMONITOR_REFRESH_AT: "03:30"
+         # PLEXMONITOR_HOSTS: "plexserver.lan"   # extra names you open the site by
        volumes:
          - plexmonitor-data:/data
          - /etc/localtime:/etc/localtime:ro
@@ -128,6 +129,7 @@ The library refreshes itself every day at 3:30 AM (server time) to start. Change
 |---|---|---|
 | `PLEXMONITOR_PORT` | `8790` | Port to listen on (8787–8799) |
 | `PLEXMONITOR_BIND` | `0.0.0.0` in the compose file, `127.0.0.1` in the image | `0.0.0.0` lets every device at home use the site; `127.0.0.1` keeps it to the server (or an SSH tunnel) |
+| `PLEXMONITOR_HOSTS` | (none) | Extra host names you open the site by, comma-separated. The site always answers to its IP address, `localhost` and the server's own name; any other name is refused, so another website can't read it through a name of its own |
 | `PLEXMONITOR_REFRESH_AT` | `03:30` | The starting refresh schedule: every day at this time, in the server's time zone; empty starts with it off. Once a schedule is saved in **Settings > Refresh Schedule**, that one is used instead |
 | `TZ` | the server's time zone (from `/etc/localtime`) | Set it, for example `Europe/London`, only if the server's own time zone is wrong or `/etc/localtime` isn't mounted |
 | `PUID` / `PGID` | the owner of the data folder (`1000` for a new Docker volume) | The user PlexMonitor runs as; its files in the data folder belong to this user |

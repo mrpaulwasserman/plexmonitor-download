@@ -14,6 +14,7 @@ services:
       PLEXMONITOR_PORT: "8790"   # 8787-8799; change it only if something else on the server uses 8790
       PLEXMONITOR_BIND: 0.0.0.0  # 0.0.0.0 = every device at home can use the site; 127.0.0.1 = server only
       PLEXMONITOR_REFRESH_AT: "03:30"
+      # PLEXMONITOR_HOSTS: "plexserver.lan"  # extra names you open the site by; its IP address and the server's own name always work
     volumes:
       - ./data:/data                      # settings, Plex sign-in, library pages, covers and logs
       - /etc/localtime:/etc/localtime:ro  # the server's time zone, for the refresh schedule

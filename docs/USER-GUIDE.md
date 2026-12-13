@@ -125,6 +125,30 @@ Below the charts is the full list.
 - Switch between **Table** and **Grid** to see the list as rows or as covers.
 - Click a title to open its details: the cover, year, genre, network or studio, and more.
 - **Open in Plex** takes you straight to that title in Plex, ready to play.
+- **Print** above the list prints it as a clean report, with the filters you used, or saves it as a PDF.
+
+### Editing titles
+
+Click **✎ Edit** in a title's details to fix it in Plex:
+
+- **Cover:** pick a new cover from the ones Plex offers and, if you've added keys in **Settings > Lookups**, from TMDB, Fanart.tv and Discogs.
+- **Details:** change the title, year, description, genres and audience rating. Suggestions from TMDB and OMDb appear under each field; click one to use it, or type your own.
+
+**Save** shows what will change and asks you to **Confirm**. Changed fields are locked so Plex keeps them, the old values are backed up first, and **Undo** puts them back. That library's pages update about a minute later.
+
+To change genres on many titles at once, tick them in the list (**Make a collection** starts picking), then choose **✎ Bulk Edit…**. You can add a genre to all of them, remove one, or rename one, up to 200 titles at a time, with one **Undo** for the whole batch.
+
+### Over the Top Fun Facts
+
+At the bottom of each library page, after **Fun facts**, are the big stats for the whole library:
+
+- **Year in Review:** a swipeable story for each year, for everyone or one person: hours, top title, top genre, longest binge, busiest day and a "personality".
+- **Binge detector**, **Rewatch champions** and **Devices** (with the most streams at once), from the watch history.
+- **Records**, **Director and actor leaderboards**, **Ratings vs. plays** (hidden gems and guilty pleasures), **Genre DNA** and **Storage efficiency**.
+- TV adds **Fastest finish** and a **Hall of Shame** of shows given up on; audiobooks show **Series completeness**.
+- **Six degrees** connects any two actors through movies or shows in your own library.
+
+Titles only marked as watched are left out of the watch-history stats. Turn the section off in **Settings > Pages**.
 
 ## 7. Music and audiobook extras
 
@@ -188,7 +212,7 @@ PlexMonitor adds the titles to that collection in Plex and tells you when it's d
 
 ## 11. Settings
 
-Click **Settings** at the top. Changes apply to the site for everyone who uses it. Click **Save** to keep them, or **Cancel** to put everything back.
+Click **Settings** at the top. Changes apply to the site for everyone who uses it. Click **Save** to keep them, or **Cancel** to put everything back. **Reset this tab** puts the tab you're on back to PlexMonitor's defaults (nothing is kept until you click **Save**).
 
 | Section | What's in it |
 |---|---|
@@ -197,7 +221,7 @@ Click **Settings** at the top. Changes apply to the site for everyone who uses i
 | **Pages** | Which tabs people can see, and which sections each page shows. Turn the **Cleanup** tab on or off here. |
 | **Quick picks** | Which shortcuts appear on each library page. |
 | **Refresh Schedule** | How often the library refreshes: every day at a time, every so many minutes, hours or days (no more often than every 15 minutes), or off. It shows when the next refresh is due, and **Refresh now** starts one straight away. |
-| **Lookups** | Optional free lookup services that **Ask Claude to fix** can use to clean up your Plex data. Each has a card: click **Add key** (or **Add token**), paste the key from your free account and click **Check and save**. **Show me step by step how to get a key** walks you through signing up. **Change** and **Remove** are there once a key is saved. Keys are kept on the PlexMonitor computer only. See the list below. |
+| **Lookups** | Optional free lookup services that **Ask Claude to fix** can use to clean up your Plex data. Each has a card: click **Add key** (or **Add token**), paste the key from your free account and click **Check and save**. **Show me step by step how to get a key** walks you through signing up. **Change** and **Remove** are there once a key is saved. Each card shows how often the service was used, what it found and what it fixed. Keys are kept on the PlexMonitor computer only. See the list below. |
 
 **Save** keeps every tab's changes at once, including a new refresh schedule. If you close Settings with **Cancel**, the **X** or Esc after changing something, it asks whether to save first.
 
@@ -221,6 +245,8 @@ Click **About** (the "i" button) to see:
 - when the library was last updated, the refresh schedule and when the next refresh is due
 - how many covers haven't been downloaded yet
 - whether **Ask Claude to fix** is available
+
+About also has **What's new**, the changes in this version (it opens by itself once after an update), and **Take the tour**, the short walk-through new visitors see the first time.
 
 To refresh straight away, use **Settings > Refresh Schedule > Refresh now**. It reads your Plex libraries again, so new additions show up without waiting for the next scheduled refresh. A bar at the top of the page shows its progress. If a refresh is already running, About says so.
 
