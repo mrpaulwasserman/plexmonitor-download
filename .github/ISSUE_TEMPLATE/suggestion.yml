@@ -1,0 +1,42 @@
+name: Suggestion
+description: Suggest a new feature or an improvement to PlexMonitor.
+title: "[Suggestion]: "
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping make PlexMonitor better. Suggestions here are public, so please leave out server addresses, tokens and other private details.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe the feature or change, and what it would help you do.
+      placeholder: Show which episodes are missing from each season.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which page or feature?
+      options:
+        - Overview
+        - Movies
+        - TV
+        - Music
+        - Audiobooks
+        - Activity
+        - Cleanup
+        - Settings
+        - Installer or setup
+        - Other
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: PlexMonitor version
+      description: Shown in About.
+      placeholder: "1.0.9"
+    validations:
+      required: false
