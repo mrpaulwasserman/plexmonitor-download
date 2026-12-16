@@ -190,14 +190,14 @@ The **Cleanup** tab lists things in your library that need attention, grouped by
 - albums Plex has split in two
 - playlists with missing tracks
 
-Each group shows how many items it has; click a group to open it. **Find it in Movies** (or TV, Music, Audiobooks) shows the item on its library page, and **Open in Plex** at the end of the row opens that title in Plex.
+Each group shows how many items it has; click a group to open it. **Find it in Movies** (or TV, Music, Audiobooks) shows the item on its library page, and **Open in Plex** at the end of the row opens that title in Plex (or, for a playlist item, that playlist).
 
 Each library has a **Refresh** button next to its name (for example **↻ Refresh Movies**). It rebuilds just that library from Plex, so after you fix something in Plex the list shows what's left. The other libraries keep their pages.
 
 What you can do with items:
 
 - **Exclude:** tick items that are fine the way they are, then click **Exclude**. They're hidden from the list.
-- **Ask Claude to fix them:** tick items, then click **Ask Claude to fix them**. Claude works on them in Plex; a banner shows it's working, those items are locked meanwhile, and a short note says what was fixed when it's done. **Cancel** (in the floating box or the banner) stops Claude straight away; anything it already changed in Plex stays changed. For anything risky, such as deleting or merging files, Claude checks with you first.
+- **Ask Claude to fix them:** tick items, then click **Ask Claude to fix them**. Claude works on them in Plex; a banner shows it's working, those items are locked meanwhile, and when it's done a box shows what Claude fixed (or why it couldn't). The box stays until you click **Close**. **Cancel** (in the floating box or the banner) stops Claude straight away; anything it already changed in Plex stays changed. For anything risky, such as deleting or merging files, Claude checks with you first.
 
 **Ask Claude to fix** appears when Claude is set up: [Claude Code](https://claude.com/claude-code) installed and signed in on the PC that runs PlexMonitor, or a Claude API key in **Settings › Claude** (fixes also need Claude Code installed, which the Docker image includes). With a key, the button shows a cost estimate first. Without either, Cleanup still lists the problems and lets you exclude items; a note on the page says so.
 
