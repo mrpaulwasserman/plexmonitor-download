@@ -4,7 +4,7 @@ PlexMonitor turns your Plex Media Server into a library website: Movies, TV, Mus
 
 This is the place to download it, for **Windows** or **Docker**, and to read the user guide.
 
-**Current version: [1.0.10](https://github.com/mrpaulwasserman/plexmonitor-download/releases/tag/v1.0.10)** (what's new is in the release notes)
+**Current version: [1.0.11](https://github.com/mrpaulwasserman/plexmonitor-download/releases/tag/v1.0.11)** (what's new is in the release notes)
 
 ### ➡️ [Install on Windows](#-install-on-windows) &nbsp;&nbsp;|&nbsp;&nbsp; ➡️ [Install with Docker](#-install-with-docker)
 
@@ -157,7 +157,7 @@ Your `data` folder is kept. With Portainer, update the stack with **Re-pull imag
 
 ### Good to know
 
-- **Claude in Docker needs an API key.** Ask and Ask Claude to fix work once you add a Claude API key from Anthropic in **Settings › Claude** (from a browser on the server, or through the SSH tunnel below). The image includes Claude Code. Without a key, Cleanup still lists problems and lets you exclude items.
+- **Claude in Docker needs an API key.** Ask and Ask Claude to fix work once you add a Claude API key from Anthropic in **Settings › Claude**, from any browser that opens the site. The image includes Claude Code. Without a key, Cleanup still lists problems and lets you exclude items.
 - **Changing setup later** (Plex sign-in, server or libraries): on your PC, open an SSH tunnel with the same port on both sides, `ssh -N -L 8790:127.0.0.1:8790 <user>@<server>`, then open `http://localhost:8790/setup`. Close the tunnel when you're done.
 - **Logs:** open **About** on the site to read or download them, or run `docker logs plexmonitor`. They're also in `data/Plex Reports/logs`.
 

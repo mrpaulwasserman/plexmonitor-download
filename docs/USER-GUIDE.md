@@ -190,12 +190,14 @@ The **Cleanup** tab lists things in your library that need attention, grouped by
 - albums Plex has split in two
 - playlists with missing tracks
 
-Each group shows how many items it has; click a group to open it. **Find it in Movies** (or TV, Music, Audiobooks) shows the item on its library page.
+Each group shows how many items it has; click a group to open it. **Find it in Movies** (or TV, Music, Audiobooks) shows the item on its library page, and **Open in Plex** at the end of the row opens that title in Plex.
+
+Each library has a **Refresh** button next to its name (for example **↻ Refresh Movies**). It rebuilds just that library from Plex, so after you fix something in Plex the list shows what's left. The other libraries keep their pages.
 
 What you can do with items:
 
 - **Exclude:** tick items that are fine the way they are, then click **Exclude**. They're hidden from the list.
-- **Ask Claude to fix them:** tick items, then click **Ask Claude to fix them**. Claude works on them in Plex; a banner shows it's working, those items are locked meanwhile, and a short note says what was fixed when it's done. For anything risky, such as deleting or merging files, Claude checks with you first.
+- **Ask Claude to fix them:** tick items, then click **Ask Claude to fix them**. Claude works on them in Plex; a banner shows it's working, those items are locked meanwhile, and a short note says what was fixed when it's done. **Cancel** (in the floating box or the banner) stops Claude straight away; anything it already changed in Plex stays changed. For anything risky, such as deleting or merging files, Claude checks with you first.
 
 **Ask Claude to fix** appears when Claude is set up: [Claude Code](https://claude.com/claude-code) installed and signed in on the PC that runs PlexMonitor, or a Claude API key in **Settings › Claude** (fixes also need Claude Code installed, which the Docker image includes). With a key, the button shows a cost estimate first. Without either, Cleanup still lists the problems and lets you exclude items; a note on the page says so.
 
@@ -225,9 +227,9 @@ Click **Settings** at the top. Changes apply to the site for everyone who uses i
 | **Plex** | **Covers**: download missing covers, or download a library's covers again. **Open in Plex button**: open titles in the Plex web app (app.plex.tv), on your own Plex address, or hide the button. |
 | **Pages** | Which tabs people can see, and which sections each page shows. Turn the **Cleanup** tab on or off here. |
 | **Quick picks** | Which shortcuts appear on each library page. |
-| **Refresh Schedule** | How often the library refreshes: every day at a time, every so many minutes, hours or days (no more often than every 15 minutes), or off. It shows when the next refresh is due, and **Refresh now** starts one straight away. |
+| **Refresh Schedule** | How often the library refreshes: every day at a time, every so many minutes, hours or days (no more often than every 15 minutes), or off. It shows when the next refresh is due, and **Refresh now** starts one straight away: tick the libraries you want rebuilt (all are ticked to start). |
 | **Lookups** | Optional free lookup services that **Ask Claude to fix** can use to clean up your Plex data. Each has a card: click **Add key** (or **Add token**), paste the key from your free account and click **Check and save**. **Show me step by step how to get a key** walks you through signing up. **Change** and **Remove** are there once a key is saved. Each card shows how often the service was used, what it found and what it fixed. Keys are kept on the PlexMonitor computer only. See the list below. |
-| **Claude** | Optional. **Claude Code sign-in** shows whether Claude Code is signed in on the PC PlexMonitor runs on; it's used first, on your own Claude plan, and **Use this sign-in for PlexMonitor** turns it off (for example if it's a work account). **Claude API key**: for PCs and servers without the sign-in, such as Docker; click **Add key** and follow **Show me step by step how to get a key** (a personal Claude Console account, billed for what you use). **Spending**: what the key has cost this month and in all, and a monthly limit ($10 to start) that stops Claude when it's reached. The key can only be added or changed on the PC or server PlexMonitor runs on. |
+| **Claude** | Optional. **Claude Code sign-in** shows whether Claude Code is signed in on the PC PlexMonitor runs on; it's used first, on your own Claude plan, and **Use this sign-in for PlexMonitor** turns it off (for example if it's a work account). **Claude API key**: for PCs and servers without the sign-in, such as Docker; click **Add key** and follow **Show me step by step how to get a key** (a personal Claude Console account, billed for what you use). **Spending**: what the key has cost this month and in all, and a monthly limit ($10 to start) that stops Claude when it's reached. On PlexMonitor installs, including Docker, the key can be added or changed from any browser that opens Settings. |
 
 **Save** keeps every tab's changes at once, including a new refresh schedule. If you close Settings with **Cancel**, the **X** or Esc after changing something, it asks whether to save first.
 
@@ -254,7 +256,7 @@ Open **⋯ > About** to see:
 
 **Text size** (Normal, Large or Larger, saved in your browser) is in **Settings › General**; visitors who can't open Settings find it in About. About also has **What's new**, the changes in this version (it opens by itself once after an update), **Take the tour**, the walk-through new visitors see the first time, and **Send a suggestion**.
 
-To refresh straight away, use **Settings > Refresh Schedule > Refresh now**. It reads your Plex libraries again, so new additions show up without waiting for the next scheduled refresh. A bar at the top of the page shows its progress. If a refresh is already running, About says so.
+To refresh straight away, use **Settings > Refresh Schedule > Refresh now**. It reads the libraries you tick again, so new additions show up without waiting for the next scheduled refresh. An **Updating your library** bar at the top of the page shows its progress, and the page reloads when it's done. If a refresh stops partway, About › Logs shows it with a red dot and the reason. If a refresh is already running, About says so.
 
 **Logs** lists PlexMonitor's two logs: the **Library log**, with every library refresh one after another (it also says how the last one ended), and the **Program log**, with startups and any problems. Newest lines are at the bottom, and each log keeps its newest 25 MB, dropping the oldest lines as it grows. Click one to read it, or **Download** it to send to someone helping you. Plex tokens and email addresses are hidden in the logs. On Windows, right-clicking the PlexMonitor icon by the clock also gives you **Open logs folder**, **Refresh PlexMonitor library and covers** and **Download missing covers**.
 
