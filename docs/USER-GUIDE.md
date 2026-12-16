@@ -78,7 +78,7 @@ The bar at the top of every page has:
 
 - **Tabs:** Overview, Movies, TV, Music, Audiobooks and Activity, plus Cleanup when it's turned on. On a phone, the tabs sit at the bottom of the screen.
 - **More** (the ⋯ button), a menu with:
-  - **About**: the version, library details, the refresh schedule, text size and the logs.
+  - **About**: the version, library details, the refresh schedule and the logs.
   - **Help videos**: seven short videos that walk through the site.
   - **Take the tour**: a short walk-through of every page.
   - **Sound effects**: turns the site's sounds on or off.
@@ -252,7 +252,7 @@ Open **⋯ > About** to see:
 - how many covers haven't been downloaded yet
 - whether **Ask Claude to fix** is available
 
-About also has **Text size** (Normal, Large or Larger, saved in your browser), **What's new**, the changes in this version (it opens by itself once after an update), **Take the tour**, the walk-through new visitors see the first time, and **Send a suggestion**.
+**Text size** (Normal, Large or Larger, saved in your browser) is in **Settings › General**; visitors who can't open Settings find it in About. About also has **What's new**, the changes in this version (it opens by itself once after an update), **Take the tour**, the walk-through new visitors see the first time, and **Send a suggestion**.
 
 To refresh straight away, use **Settings > Refresh Schedule > Refresh now**. It reads your Plex libraries again, so new additions show up without waiting for the next scheduled refresh. A bar at the top of the page shows its progress. If a refresh is already running, About says so.
 
