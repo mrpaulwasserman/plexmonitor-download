@@ -21,7 +21,7 @@ Both run the same site. The difference is where it runs and who can reach it.
 |---|---|---|
 | Best for | Trying PlexMonitor on your own PC | An always-on server everyone at home can use |
 | Who can open the site | A browser on the same PC only | Any device on your home network |
-| Ask Claude to fix (Cleanup) | Yes, if Claude Code is installed on that PC | No |
+| Ask and Ask Claude to fix | With Claude Code signed in on that PC, or a Claude API key | With a Claude API key |
 | Installing | Run an installer | One command, or a Portainer stack |
 
 <p><img src="docs/divider.svg" width="100%" height="8" alt=""></p>
@@ -157,7 +157,7 @@ Your `data` folder is kept. With Portainer, update the stack with **Re-pull imag
 
 ### Good to know
 
-- **No "Ask Claude to fix" in Docker.** The Cleanup page lists problems and lets you exclude items; fixing them needs Claude Code on a Windows PC running PlexMonitor.
+- **Claude in Docker needs an API key.** Ask and Ask Claude to fix work once you add a Claude API key from Anthropic in **Settings › Claude** (from a browser on the server, or through the SSH tunnel below). The image includes Claude Code. Without a key, Cleanup still lists problems and lets you exclude items.
 - **Changing setup later** (Plex sign-in, server or libraries): on your PC, open an SSH tunnel with the same port on both sides, `ssh -N -L 8790:127.0.0.1:8790 <user>@<server>`, then open `http://localhost:8790/setup`. Close the tunnel when you're done.
 - **Logs:** open **About** on the site to read or download them, or run `docker logs plexmonitor`. They're also in `data/Plex Reports/logs`.
 

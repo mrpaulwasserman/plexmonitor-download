@@ -84,7 +84,7 @@ The bar at the top of every page has:
   - **Sound effects**: turns the site's sounds on or off.
   - **Send a suggestion**: opens a suggestion form on GitHub (you need a free GitHub account, and suggestions are public).
 - **Settings** (the gear): themes, pages and other options for the site.
-- **Ask** (the speech bubble), only on a site shared through claude.ai: ask questions about the library, such as "Which 90s comedies haven't been watched?", answered by Claude from the site's data using your own Claude account.
+- **Ask** (the speech bubble), when Claude is set up (see **Settings › Claude**): ask questions about the library, such as "Which 90s comedies haven't been watched?", answered by Claude from the site's own data. It's an AI chat, so check anything important.
 
 ## 5. Overview
 
@@ -197,7 +197,7 @@ What you can do with items:
 - **Exclude:** tick items that are fine the way they are, then click **Exclude**. They're hidden from the list.
 - **Ask Claude to fix them:** tick items, then click **Ask Claude to fix them**. Claude works on them in Plex; a banner shows it's working, those items are locked meanwhile, and a short note says what was fixed when it's done. For anything risky, such as deleting or merging files, Claude checks with you first.
 
-**Ask Claude to fix** appears only when [Claude Code](https://claude.com/claude-code) is installed and signed in on the Windows PC that runs PlexMonitor. It isn't available in Docker. Without it, Cleanup still lists the problems and lets you exclude items; a note on the page says so.
+**Ask Claude to fix** appears when Claude is set up: [Claude Code](https://claude.com/claude-code) installed and signed in on the PC that runs PlexMonitor, or a Claude API key in **Settings › Claude** (fixes also need Claude Code installed, which the Docker image includes). With a key, the button shows a cost estimate first. Without either, Cleanup still lists the problems and lets you exclude items; a note on the page says so.
 
 Keeping a 4K and a 1080p copy on purpose? Tick **Hide copies kept at different resolutions** at the top of Cleanup to hide those items. Copies at the same resolution are still listed. **Ask Claude to fix** leaves these items alone.
 
@@ -227,6 +227,7 @@ Click **Settings** at the top. Changes apply to the site for everyone who uses i
 | **Quick picks** | Which shortcuts appear on each library page. |
 | **Refresh Schedule** | How often the library refreshes: every day at a time, every so many minutes, hours or days (no more often than every 15 minutes), or off. It shows when the next refresh is due, and **Refresh now** starts one straight away. |
 | **Lookups** | Optional free lookup services that **Ask Claude to fix** can use to clean up your Plex data. Each has a card: click **Add key** (or **Add token**), paste the key from your free account and click **Check and save**. **Show me step by step how to get a key** walks you through signing up. **Change** and **Remove** are there once a key is saved. Each card shows how often the service was used, what it found and what it fixed. Keys are kept on the PlexMonitor computer only. See the list below. |
+| **Claude** | Optional. **Claude Code sign-in** shows whether Claude Code is signed in on the PC PlexMonitor runs on; it's used first, on your own Claude plan, and **Use this sign-in for PlexMonitor** turns it off (for example if it's a work account). **Claude API key**: for PCs and servers without the sign-in, such as Docker; click **Add key** and follow **Show me step by step how to get a key** (a personal Claude Console account, billed for what you use). **Spending**: what the key has cost this month and in all, and a monthly limit ($10 to start) that stops Claude when it's reached. The key can only be added or changed on the PC or server PlexMonitor runs on. |
 
 **Save** keeps every tab's changes at once, including a new refresh schedule. If you close Settings with **Cancel**, the **X** or Esc after changing something, it asks whether to save first.
 
@@ -326,8 +327,8 @@ Use **Settings > Refresh Schedule > Refresh now**, or wait for the next schedule
 **Covers are missing.**
 Start a download from **Settings > Plex > Covers**. Big libraries can take an hour or more.
 
-**Ask Claude to fix isn't there.**
-It needs Claude Code installed and signed in on the Windows PC that runs PlexMonitor. It isn't available in Docker.
+**Ask or Ask Claude to fix isn't there.**
+Open **Settings › Claude**. Either sign in to Claude Code on the PC PlexMonitor runs on (and leave **Use this sign-in for PlexMonitor** ticked), or add a Claude API key. On Windows, fixes with a key also need Claude Code installed. If the monthly limit on the Spending card is reached, Claude pauses until next month or until you raise it.
 
 **Sign-in stopped working** (for example after changing your Plex password).
 Sign in again from setup. See [Changing setup later](#15-changing-setup-later).
