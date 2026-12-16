@@ -77,10 +77,14 @@ Setup has three steps.
 The bar at the top of every page has:
 
 - **Tabs:** Overview, Movies, TV, Music, Audiobooks and Activity, plus Cleanup when it's turned on. On a phone, the tabs sit at the bottom of the screen.
-- **About** (the "i" button): the version, library details, the refresh schedule and the logs.
-- **Help videos** (the "?" button): seven short videos that walk through the site.
-- **Sound effects** (the speaker): turns the site's sounds on or off.
-- **Settings**: themes, pages and other options for the site.
+- **More** (the ⋯ button), a menu with:
+  - **About**: the version, library details, the refresh schedule, text size and the logs.
+  - **Help videos**: seven short videos that walk through the site.
+  - **Take the tour**: a short walk-through of every page.
+  - **Sound effects**: turns the site's sounds on or off.
+  - **Send a suggestion**: opens a suggestion form on GitHub (you need a free GitHub account, and suggestions are public).
+- **Settings** (the gear): themes, pages and other options for the site.
+- **Ask** (the speech bubble), only on a site shared through claude.ai: ask questions about the library, such as "Which 90s comedies haven't been watched?", answered by Claude from the site's data using your own Claude account.
 
 ## 5. Overview
 
@@ -239,7 +243,7 @@ Your own choices of sound on or off, recent searches and similar small things ar
 
 ## 12. About, refreshes and logs
 
-Click **About** (the "i" button) to see:
+Open **⋯ > About** to see:
 
 - the **version** of PlexMonitor
 - the Plex server, libraries and number of titles
@@ -247,7 +251,7 @@ Click **About** (the "i" button) to see:
 - how many covers haven't been downloaded yet
 - whether **Ask Claude to fix** is available
 
-About also has **What's new**, the changes in this version (it opens by itself once after an update), and **Take the tour**, the short walk-through new visitors see the first time.
+About also has **Text size** (Normal, Large or Larger, saved in your browser), **What's new**, the changes in this version (it opens by itself once after an update), **Take the tour**, the walk-through new visitors see the first time, and **Send a suggestion**.
 
 To refresh straight away, use **Settings > Refresh Schedule > Refresh now**. It reads your Plex libraries again, so new additions show up without waiting for the next scheduled refresh. A bar at the top of the page shows its progress. If a refresh is already running, About says so.
 
@@ -329,7 +333,7 @@ It needs Claude Code installed and signed in on the Windows PC that runs PlexMon
 Sign in again from setup. See [Changing setup later](#15-changing-setup-later).
 
 **Something else went wrong.**
-Open **About > Logs**, open the **Library log** or **Program log** and click **Download**. Share it when you ask for help: Plex tokens and email addresses are already hidden in it.
+Open **⋯ > About > Logs**, open the **Library log** or **Program log** and click **Download**. Share it when you ask for help: Plex tokens and email addresses are already hidden in it.
 
 ## 17. Privacy
 
