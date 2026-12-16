@@ -254,7 +254,7 @@ Open **⋯ > About** to see:
 - how many covers haven't been downloaded yet
 - whether **Ask Claude to fix** is available
 
-**Text size** (Normal, Large or Larger, saved in your browser) is in **Settings › General**; visitors who can't open Settings find it in About. About also has **What's new**, the changes in this version (it opens by itself once after an update), **Take the tour**, the walk-through new visitors see the first time, and **Send a suggestion**.
+**Text size** (Small, Normal, Large or Larger, saved in your browser) is in **Settings › General**; visitors who can't open Settings find it in About. About also has **What's new**, the changes in this version (it opens by itself once after an update), **Take the tour**, the walk-through new visitors see the first time, and **Send a suggestion**.
 
 To refresh straight away, use **Settings > Refresh Schedule > Refresh now**. It reads the libraries you tick again, so new additions show up without waiting for the next scheduled refresh. An **Updating your library** bar at the top of the page shows its progress, and the page reloads when it's done. If a refresh stops partway, About › Logs shows it with a red dot and the reason. If a refresh is already running, About says so.
 
