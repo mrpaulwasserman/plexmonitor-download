@@ -230,7 +230,7 @@ Click **Settings** at the top. Changes apply to the site for everyone who uses i
 | **Quick picks** | Which shortcuts appear on each library page. |
 | **Refresh Schedule** | How often the library refreshes: every day at a time, every so many minutes, hours or days (no more often than every 15 minutes), or off. It shows when the next refresh is due, and **Refresh now** starts one straight away: tick the libraries you want rebuilt (all are ticked to start). |
 | **Lookups** | Optional free lookup services that **Ask Claude to fix** can use to clean up your Plex data. Each has a card: click **Add key** (or **Add token**), paste the key from your free account and click **Check and save**. **Show me step by step how to get a key** walks you through signing up. **Change** and **Remove** are there once a key is saved. Each card shows how often the service was used, what it found and what it fixed. Keys are kept on the PlexMonitor computer only. See the list below. |
-| **Claude** | Optional. **Claude Code sign-in** shows whether Claude Code is signed in on the PC PlexMonitor runs on; it's used first, on your own Claude plan, and **Use this sign-in for PlexMonitor** turns it off (for example if it's a work account). **Claude API key**: for PCs and servers without the sign-in, such as Docker; click **Add key** and follow **Show me step by step how to get a key** (a personal Claude Console account, billed for what you use). **Spending**: what the key has cost this month and in all, and a monthly limit ($10 to start) that stops Claude when it's reached. On PlexMonitor installs, including Docker, the key can be added or changed from any browser that opens Settings. |
+| **Claude** | Optional. **Claude Code sign-in** shows whether Claude Code is signed in on the PC PlexMonitor runs on; it's used first, on your own Claude plan, and **Use this sign-in for PlexMonitor** turns it off (for example if it's a work account). **Claude API key**: for PCs and servers without the sign-in, such as Docker; click **Add key** and follow **Show me step by step how to get a key** (a personal Claude Console account, billed for what you use). **Spending**: what the key has cost this month and in all, a link to the Claude log with each run's details, and a monthly limit ($10 to start) that stops Claude when it's reached. On PlexMonitor installs, including Docker, the key can be added or changed from any browser that opens Settings. |
 
 **Save** keeps every tab's changes at once, including a new refresh schedule. If you close Settings with **Cancel**, the **X** or Esc after changing something, it asks whether to save first.
 
@@ -259,7 +259,7 @@ Open **⋯ > About** to see:
 
 To refresh straight away, use **Settings > Refresh Schedule > Refresh now**. It reads the libraries you tick again, so new additions show up without waiting for the next scheduled refresh. An **Updating your library** bar at the top of the page shows its progress, and the page reloads when it's done. If a refresh stops partway, About › Logs shows it with a red dot and the reason. If a refresh is already running, About says so.
 
-**Logs** lists PlexMonitor's two logs: the **Library log**, with every library refresh one after another (it also says how the last one ended), and the **Program log**, with startups and any problems. Newest lines are at the bottom, and each log keeps its newest 25 MB, dropping the oldest lines as it grows. Click one to read it, or **Download** it to send to someone helping you. Plex tokens and email addresses are hidden in the logs. On Windows, right-clicking the PlexMonitor icon by the clock also gives you **Open logs folder**, **Refresh PlexMonitor library and covers** and **Download missing covers**.
+**Logs** lists PlexMonitor's three logs: the **Library log**, with every library refresh one after another (it also says how the last one ended), the **Claude log**, with one line for every Ask question and Ask Claude to fix run (sign-in or API key, turns, tokens and cost; for the sign-in, what it would have cost on a key, not billed), and the **Program log**, with startups and any problems. Newest lines are at the bottom, and each log keeps its newest 25 MB, dropping the oldest lines as it grows. Click one to read it, or **Download** it to send to someone helping you. Plex tokens and email addresses are hidden in the logs. On Windows, right-clicking the PlexMonitor icon by the clock also gives you **Open logs folder**, **Refresh PlexMonitor library and covers** and **Download missing covers**.
 
 ## 13. Keeping PlexMonitor up to date
 
@@ -337,7 +337,7 @@ Open **Settings › Claude**. Either sign in to Claude Code on the PC PlexMonito
 Sign in again from setup. See [Changing setup later](#15-changing-setup-later).
 
 **Something else went wrong.**
-Open **⋯ > About > Logs**, open the **Library log** or **Program log** and click **Download**. Share it when you ask for help: Plex tokens and email addresses are already hidden in it.
+Open **⋯ > About > Logs**, open the **Library log**, **Claude log** or **Program log** and click **Download**. Share it when you ask for help: Plex tokens and email addresses are already hidden in it.
 
 ## 17. Privacy
 
