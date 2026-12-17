@@ -1,0 +1,70 @@
+name: Bug report
+description: Tell us about something in PlexMonitor that isn't working.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Bug reports here are public, so please leave out server addresses, tokens and other private details.
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?
+      description: What happened, and what did you expect to happen instead?
+      placeholder: The Movies page shows no covers after a refresh.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen?
+      description: The steps that lead to the problem, if you know them.
+      placeholder: |
+        1. Open Settings › Refresh
+        2. Click Refresh now
+        3. Open Movies
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which page or feature?
+      options:
+        - Overview
+        - Movies
+        - TV
+        - Music
+        - Audiobooks
+        - Activity
+        - Cleanup
+        - Settings
+        - Installer or setup
+        - Other
+    validations:
+      required: false
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you run PlexMonitor?
+      options:
+        - Windows
+        - Docker
+        - Not sure
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: PlexMonitor version
+      description: Shown in About.
+      placeholder: "1.0.13"
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots or lines from the log help (More › About › Logs). Check them for private details first.
+    validations:
+      required: false
