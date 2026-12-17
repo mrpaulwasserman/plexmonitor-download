@@ -259,7 +259,7 @@ Open **⋯ > About** to see:
 
 To refresh straight away, use **Settings > Refresh Schedule > Refresh now**. It reads the libraries you tick again, so new additions show up without waiting for the next scheduled refresh. An **Updating your library** bar at the top of the page shows its progress, and the page reloads when it's done. If a refresh stops partway, About › Logs shows it with a red dot and the reason. If a refresh is already running, About says so.
 
-**Logs** lists PlexMonitor's three logs: the **Library log**, with every library refresh one after another (it also says how the last one ended), the **Claude log**, with one line for every Ask question and Ask Claude to fix run (sign-in or API key, turns, tokens and cost; for the sign-in, what it would have cost on a key, not billed), and the **Program log**, with startups and any problems. Newest lines are at the bottom, and each log keeps its newest 25 MB, dropping the oldest lines as it grows. Click one to read it, or **Download** it to send to someone helping you. Plex tokens and email addresses are hidden in the logs. On Windows, right-clicking the PlexMonitor icon by the clock also gives you **Open logs folder**, **Refresh PlexMonitor library and covers** and **Download missing covers**.
+**⋯ > Logs** (on PlexMonitor installs) opens PlexMonitor's three logs: the **Library log**, with every library refresh one after another (it also says how the last one ended), the **Claude log**, with one line for every Ask question and Ask Claude to fix run (sign-in or API key, turns, tokens and cost; for the sign-in, what it would have cost on a key, not billed), and the **Program log**, with startups and any problems. Newest lines are at the bottom, and each log keeps its newest 25 MB, dropping the oldest lines as it grows. Click one to read it, or **Download** it to send to someone helping you. Plex tokens and email addresses are hidden in the logs. On Windows, right-clicking the PlexMonitor icon by the clock also gives you **Open logs folder**, **Refresh PlexMonitor library and covers** and **Download missing covers**.
 
 ## 13. Keeping PlexMonitor up to date
 
@@ -337,7 +337,7 @@ Open **Settings › Claude**. Either sign in to Claude Code on the PC PlexMonito
 Sign in again from setup. See [Changing setup later](#15-changing-setup-later).
 
 **Something else went wrong.**
-Open **⋯ > About > Logs**, open the **Library log**, **Claude log** or **Program log** and click **Download**. Share it when you ask for help: Plex tokens and email addresses are already hidden in it.
+Open **⋯ > Logs**, open the **Library log**, **Claude log** or **Program log** and click **Download**. Share it when you ask for help: Plex tokens and email addresses are already hidden in it.
 
 ## 17. Privacy
 
