@@ -72,7 +72,7 @@ On the server, run:
 curl -fsSL https://raw.githubusercontent.com/mrpaulwasserman/plexmonitor-download/main/install.sh | sh
 ```
 
-It makes `~/plexmonitor`, picks a free port, starts PlexMonitor and prints a link such as `http://192.168.1.20:8790/setup`. Open that link in any browser at home, sign in with Plex, choose your server and libraries, and let it build. The first build downloads every cover, so a large library can take several minutes.
+It makes `~/plexmonitor`, picks a free port, starts PlexMonitor and prints a link such as `http://192.168.0.10:8790/setup`. Open that link in any browser at home, sign in with Plex, choose your server and libraries, and let it build. The first build downloads every cover, so a large library can take several minutes.
 
 Run the same command again any time to update PlexMonitor. Your settings, sign-in and library are kept.
 

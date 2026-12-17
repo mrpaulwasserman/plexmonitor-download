@@ -55,7 +55,7 @@ On the server, run:
 curl -fsSL https://raw.githubusercontent.com/mrpaulwasserman/plexmonitor-download/main/install.sh | sh
 ```
 
-It makes a `plexmonitor` folder in your home folder, picks a free port, starts PlexMonitor and prints a link such as `http://192.168.1.20:8790/setup`. Open that link in any browser at home.
+It makes a `plexmonitor` folder in your home folder, picks a free port, starts PlexMonitor and prints a link such as `http://192.168.0.10:8790/setup`. Open that link in any browser at home.
 
 ### Docker: Portainer
 
