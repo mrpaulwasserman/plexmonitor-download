@@ -190,9 +190,8 @@ The **Cleanup** tab lists things in your library that need attention, grouped by
 - possible duplicates, and copies kept at different resolutions (a 4K and a 1080p, say)
 - missing years, genres or ratings
 - albums Plex has split in two
-- playlists with missing tracks
 
-Each group shows how many items it has; click a group to open it. **Find it in Movies** (or TV, Music, Audiobooks) shows the item on its library page, and **Open in Plex** at the end of the row opens that title in Plex (or, for a playlist item, that playlist).
+Each group shows how many items it has; click a group to open it. **Find it in Movies** (or TV, Music, Audiobooks) shows the item on its library page, and **Open in Plex** at the end of the row opens that title in Plex.
 
 Each library has a **Refresh** button next to its name (for example **↻ Refresh Movies**). It rebuilds just that library from Plex, so after you fix something in Plex the list shows what's left. The other libraries keep their pages.
 
