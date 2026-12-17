@@ -4,7 +4,7 @@ PlexMonitor turns your Plex Media Server into a library website: Movies, TV, Mus
 
 This is the place to download it, for **Windows** or **Docker**, and to read the user guide.
 
-**Current version: [1.0.14](https://github.com/mrpaulwasserman/plexmonitor-download/releases/tag/v1.0.14)** (what's new is in the release notes)
+**Current version: [1.0.15](https://github.com/mrpaulwasserman/plexmonitor-download/releases/tag/v1.0.15)** (what's new is in the release notes)
 
 ### ➡️ [Install on Windows](#-install-on-windows) &nbsp;&nbsp;|&nbsp;&nbsp; ➡️ [Install with Docker](#-install-with-docker)
 
