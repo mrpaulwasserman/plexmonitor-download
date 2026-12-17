@@ -83,6 +83,7 @@ The bar at the top of every page has:
   - **Take the tour**: a short walk-through of every page.
   - **Sound effects**: turns the site's sounds on or off.
   - **Send a suggestion**: opens a suggestion form on GitHub (you need a free GitHub account, and suggestions are public).
+  - **Report a bug**: opens a bug report form on GitHub with your PlexMonitor version filled in (you need a free GitHub account, and reports are public).
 - **Settings** (the gear): themes, pages and other options for the site.
 - **Ask** (the speech bubble), when Claude is set up (see **Settings › Claude**): ask questions about the library, such as "Which 90s comedies haven't been watched?", answered by Claude from the site's own data. It's an AI chat, so check anything important.
 
@@ -160,6 +161,7 @@ Titles only marked as watched are left out of the watch-history stats. Turn the 
 
 - Quick picks include **short listens** (under five hours) and **long ones** (over twenty).
 - Click an author in **Top authors** to see every book by them.
+- Plays count whole listens: a book counts once for each time it was listened to all the way through, not once per chapter or part.
 - The **Series** list keeps each series together, in order, with each book's number, so you always know which one comes next.
 
 **Music**
@@ -254,7 +256,7 @@ Open **⋯ > About** to see:
 - how many covers haven't been downloaded yet
 - whether **Ask Claude to fix** is available
 
-**Text size** (Small, Normal, Large or Larger, saved in your browser) is in **Settings › General**; visitors who can't open Settings find it in About. About also has **What's new**, the changes in this version (it opens by itself once after an update), **Take the tour**, the walk-through new visitors see the first time, and **Send a suggestion**.
+**Text size** (Small, Normal, Large or Larger, saved in your browser) is in **Settings › General**; visitors who can't open Settings find it in About. About also has **What's new**, the changes in this version (it opens by itself once after an update), **Take the tour**, the walk-through new visitors see the first time, **Send a suggestion** and **Report a bug**.
 
 To refresh straight away, use **Settings > Refresh Schedule > Refresh now**. It reads the libraries you tick again, so new additions show up without waiting for the next scheduled refresh. An **Updating your library** bar at the top of the page shows its progress, and the page reloads when it's done. If a refresh stops partway, About › Logs shows it with a red dot and the reason. If a refresh is already running, About says so.
 
