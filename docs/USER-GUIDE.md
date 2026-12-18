@@ -230,7 +230,7 @@ Click **Settings** at the top. Changes apply to the site for everyone who uses i
 | **Quick picks** | Which shortcuts appear on each library page. |
 | **Refresh Schedule** | How often the library refreshes: every day at a time, every so many minutes, hours or days (no more often than every 15 minutes), or off. It shows when the next refresh is due, and **Refresh now** starts one straight away: tick the libraries you want rebuilt (all are ticked to start). |
 | **Lookups** | Optional free lookup services that **Ask Claude to fix** can use to clean up your Plex data. Each has a card: click **Add key** (or **Add token**), paste the key from your free account and click **Check and save**. **Show me step by step how to get a key** walks you through signing up. **Change** and **Remove** are there once a key is saved. Each card shows how often the service was used, what it found and what it fixed. Keys are kept on the PlexMonitor computer only. See the list below. |
-| **Claude** | Optional. **Claude Code sign-in** shows whether Claude Code is signed in on the PC PlexMonitor runs on; it's used first, on your own Claude plan, and **Use this sign-in for PlexMonitor** turns it off (for example if it's a work account). The card shows when the sign-in runs out (about a month after signing in) and warns a week before; on Windows, **Sign in again** opens Claude Code's sign-in, which you approve in your browser, and the tray icon also warns a few days before it runs out. **Use a 1-year token** avoids the monthly sign-in: run `claude setup-token` in PowerShell on a PC with Claude Code, approve it in the browser, and paste the token it prints. **Claude API key**: for PCs and servers without the sign-in, such as Docker; click **Add key** and follow **Show me step by step how to get a key** (a personal Claude Console account, billed for what you use). **Spending**: what the key has cost this month and in all, a link to the Claude log with each run's details, and a monthly limit ($10 to start) that stops Claude when it's reached. On PlexMonitor installs, including Docker, the key can be added or changed from any browser that opens Settings. |
+| **Claude** | Optional. **Claude Code sign-in** shows whether Claude Code is signed in on the PC PlexMonitor runs on; it's used first, on your own Claude plan, and **Use this sign-in for PlexMonitor** turns it off (for example if it's a work account). The card shows when the sign-in runs out (about a month after signing in) and warns a week before; on Windows, **Sign in again** opens Claude Code's sign-in, which you approve in your browser, and the tray icon also warns a few days before it runs out. **Use a 1-year token** avoids the monthly sign-in: run `claude setup-token` in PowerShell on a PC with Claude Code, approve it in the browser, and paste the token it prints (see [Getting a 1-year Claude Code token](#getting-a-1-year-claude-code-token)). **Claude API key**: for PCs and servers without the sign-in, such as Docker; click **Add key** and follow **Show me step by step how to get a key** (a personal Claude Console account, billed for what you use). **Spending**: what the key has cost this month and in all, a link to the Claude log with each run's details, and a monthly limit ($10 to start) that stops Claude when it's reached. On PlexMonitor installs, including Docker, the key can be added or changed from any browser that opens Settings. |
 
 **Save** keeps every tab's changes at once, including a new refresh schedule. If you close Settings with **Cancel**, the **X** or Esc after changing something, it asks whether to save first.
 
@@ -244,6 +244,42 @@ The lookup services on the **Lookups** tab:
 | **Discogs** | Album years, genres, styles and covers | Personal access token |
 
 Your own choices of sound on or off, recent searches and similar small things are kept in your browser only.
+
+### Getting a 1-year Claude Code token
+
+Claude Code's normal sign-in runs out about once a month. A token lasts a year, so **Ask** and **Ask Claude to fix** keep working without signing in again. It uses your Claude plan (Pro, Max, Team or Enterprise) the same way the sign-in does. The same steps are in PlexMonitor: **Settings › Claude › Use a 1-year token › Show me step by step how to get a token**.
+
+1. **Open PowerShell.** Click Start, type **PowerShell** and press **Enter**. Any PC with Claude Code works; it doesn't have to be the one PlexMonitor runs on.
+2. **Check Claude Code is installed.** Type this and press **Enter**:
+
+   ```
+   claude --version
+   ```
+
+   You should see a version number, for example `2.1.347 (Claude Code)`. If PowerShell says *'claude' is not recognized*, install Claude Code from [claude.com/claude-code](https://claude.com/claude-code) first.
+3. **Ask for a token.** Type this and press **Enter**:
+
+   ```
+   claude setup-token
+   ```
+
+   PowerShell says *This will guide you through long-lived (1-year) auth token setup for your Claude account*, and your browser opens.
+4. **Approve it in the browser.** If you're asked to, sign in to your Claude account (the one with your Claude plan). The page says *Claude Code would like to connect to your Claude chat account*. Click **Authorize**. When it says *You're all set up for Claude Code*, close that tab and go back to PowerShell.
+5. **Copy the token.** PowerShell now shows something like this (the real token is about 100 characters):
+
+   ```
+   ✔ Long-lived authentication token created
+
+   Your OAuth token (valid for 1 year):
+
+   sk-ant-oat01-Xy7Qm2…9fKpLw-AbCdEf
+   ```
+
+   Select the whole token with the mouse, from `sk-ant-oat01-` to the last character, and press **Ctrl+C**. A long token may wrap onto a second line: select all of it. It's shown only once.
+6. **Paste it into PlexMonitor.** In **Settings › Claude**, on the **Claude Code sign-in** card, click **Use a 1-year token** (or **Replace token**), click in the box, press **Ctrl+V** and click **Check and save**. PlexMonitor checks it with one tiny question. When it works, the card says, for example, **Token until Dec 18, 2027**.
+7. **Clear the screen.** Back in PowerShell, type `cls` and press **Enter**, then close it, so the token isn't left on screen.
+
+You can ignore the line *Use this token by setting: export CLAUDE_CODE_OAUTH_TOKEN=&lt;token&gt;*: PlexMonitor does that for you. PlexMonitor warns a week before the token runs out; then repeat these steps and click **Replace token**. Keep the token private: anyone with it can use your Claude plan. PlexMonitor keeps it on its own computer only. To stop a token working, revoke it at [claude.ai/settings/claude-code](https://claude.ai/settings/claude-code) and make a new one.
 
 ## 12. About, refreshes and logs
 
