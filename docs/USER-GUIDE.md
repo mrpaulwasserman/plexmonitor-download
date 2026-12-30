@@ -110,6 +110,8 @@ Press **/** on the keyboard to jump to the search box.
 
 Quick picks are one-click shortcuts under the search box, such as **Watched**, **Never watched**, **Added in the last week** and **Highest rated (8+)**. Each shows how many titles it matches.
 
+**Watched** and **Never watched** count plays by everyone on your Plex server, not only your own account. Each title's details list who has watched it (**Played by** for music, **Listened by** for audiobooks); click a name to see everything that person has played.
+
 ### Filters
 
 Click **Filters** for more control: ranges for year, runtime and rating, and genres (type in **Find a genre** to search them). The button shows how many titles match before you apply.
