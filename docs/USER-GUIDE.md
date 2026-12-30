@@ -81,6 +81,7 @@ The bar at the top of every page has:
   - **About**: the version, library details, the refresh schedule and the logs.
   - **Help videos**: seven short videos that walk through the site.
   - **Take the tour**: a short walk-through of every page.
+  - **Wrapped**: a year in review for one person or everyone (see [Activity](#8-activity-now-playing-and-history)).
   - **Sound effects**: turns the site's sounds on or off.
   - **Send a suggestion**: opens a suggestion form on GitHub (you need a free GitHub account, and suggestions are public).
   - **Report a bug**: opens a bug report form on GitHub with your PlexMonitor version filled in (you need a free GitHub account, and reports are public).
@@ -185,6 +186,10 @@ In the history:
 - **Views:** Over time, Calendar, Time of day, Top titles, People, Devices, Binges and Recent.
 - **People:** shows everyone, or only the person you picked. Click a person to see their own plays in the **Recent** view, with the same filters.
 
+### Wrapped
+
+Click **See your year: Wrapped** on the Activity page, or choose **Wrapped** in the **⋯** menu, for a recap of one year. Pick a person (or **Everyone**) and a year. It shows the hours played, top titles, biggest day, longest streak, biggest binge, time of day and more. **Save as image** makes a picture you can send. Turn it off in **Settings › Pages**. Anyone who can open the site can see anyone's recap, the same as Activity.
+
 ## 9. Cleanup
 
 The **Cleanup** tab lists things in your library that need attention, grouped by type, such as:
@@ -232,6 +237,8 @@ Click **Settings** at the top. Changes apply to the site for everyone who uses i
 | **Quick picks** | Which shortcuts appear on each library page. |
 | **Refresh Schedule** | How often the library refreshes: every day at a time, every so many minutes, hours or days (no more often than every 15 minutes), or off. It shows when the next refresh is due, and **Refresh now** starts one straight away: tick the libraries you want rebuilt (all are ticked to start). |
 | **Lookups** | Optional free lookup services that **Ask Claude to fix** can use to clean up your Plex data. Each has a card: click **Add key** (or **Add token**), paste the key from your free account and click **Check and save**. **Show me step by step how to get a key** walks you through signing up. **Change** and **Remove** are there once a key is saved. Each card shows how often the service was used, what it found and what it fixed. Keys are kept on the PlexMonitor computer only. See the list below. |
+| **Alerts** | Optional. A message on your phone when something is wrong with Plex. See [Health alerts](#health-alerts). |
+| **Newsletter** | Optional. A weekly e-mail to family about what's new. See [Weekly newsletter](#weekly-newsletter). |
 | **Claude** | Optional. **Claude Code sign-in** shows whether Claude Code is signed in on the PC PlexMonitor runs on; it's used first, on your own Claude plan, and **Use this sign-in for PlexMonitor** turns it off (for example if it's a work account). The card shows when the sign-in runs out (about a month after signing in) and warns a week before; on Windows, **Sign in again** opens Claude Code's sign-in, which you approve in your browser, and the tray icon also warns a few days before it runs out. **Use a 1-year token** avoids the monthly sign-in: run `claude setup-token` in PowerShell on a PC with Claude Code, approve it in the browser, and paste the token it prints (see [Getting a 1-year Claude Code token](#getting-a-1-year-claude-code-token)). **Claude API key**: for PCs and servers without the sign-in, such as Docker; click **Add key** and follow **Show me step by step how to get a key** (a personal Claude Console account, billed for what you use). **Spending**: what the key has cost this month and in all, a link to the Claude log with each run's details, and a monthly limit ($10 to start) that stops Claude when it's reached. On PlexMonitor installs, including Docker, the key can be added or changed from any browser that opens Settings. |
 
 **Save** keeps every tab's changes at once, including a new refresh schedule. If you close Settings with **Cancel**, the **X** or Esc after changing something, it asks whether to save first.
@@ -246,6 +253,45 @@ The lookup services on the **Lookups** tab:
 | **Discogs** | Album years, genres, styles and covers | Personal access token |
 
 Your own choices of sound on or off, recent searches and similar small things are kept in your browser only.
+
+### Health alerts
+
+PlexMonitor can send a message to your phone through the free **ntfy** app. Alerts are off until you turn them on in **Settings › Alerts**.
+
+- **Plex isn't answering, and when it's back:** sent after about 3 minutes without an answer.
+- **A stream keeps converting its video:** sent when one stream has been converting its video for over 10 minutes (you can change this).
+- **A disk is low on space:** off to start. Tick it, set how many GB, and list the folders to watch, one per line, as the PlexMonitor computer sees them. If the disk is in another PC, use its network address, such as `\\SERVER\d$`. In Docker, only folders the container can see work.
+
+To set it up:
+
+1. Install **ntfy** on your phone from the App Store or Google Play.
+2. In the app, tap **+** and enter the topic shown in **Settings › Alerts**.
+3. Tick **Send me alerts**, choose the alerts you want and click **Save alerts**.
+4. Click **Send a test** and check your phone.
+
+Keep the topic private: anyone who knows it can read your alerts. **Make a new one** replaces it. Alerts say what's wrong, never who is watching or what. They go through ntfy's public server unless you enter your own, and they stop while the PlexMonitor computer is off or asleep.
+
+### Weekly newsletter
+
+A weekly e-mail with what's new, what's popular and a pick for each person. It never says who watched what, and nobody sees anyone else's address. It's off until you turn it on in **Settings › Newsletter**.
+
+1. Choose the **Day** and **Time**, and type **Your name**.
+2. Under **Send it to**, add each person's e-mail address and pick their Plex account, so their pick suits them. **Not on Plex** gives a general pick.
+3. Under **Send it from**, choose your mail service, and enter your e-mail address and an app password (see below).
+4. Click **Preview** to see it, and **Send a test to me** to get one yourself.
+5. Tick **Send the newsletter** and click **Save newsletter**.
+
+**Getting an app password.** An app password is a separate code your mail service makes for one program, so your real password never goes into PlexMonitor. For Gmail (the same steps, and those for Yahoo, iCloud and other services, are in PlexMonitor: **Show me step by step how to get an app password**):
+
+1. **Turn on 2-Step Verification** at [myaccount.google.com/signinoptions/twosv](https://myaccount.google.com/signinoptions/twosv), if it isn't on already.
+2. **Open App passwords** at [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords) and sign in.
+3. **Name it**, for example PlexMonitor, and click **Create**.
+4. **Copy the 16 letters** Google shows. It shows them only once.
+5. **Paste them** in the **App password** box and click **Send a test to me**.
+
+The app password and addresses are kept in a settings file on the PlexMonitor computer, not encrypted, and never go on the site. Anyone who has an app password could also read that mailbox, so consider a free account just for the newsletter. Delete the app password on the same Google page to stop it working. Outlook.com and Hotmail can't be used, because they don't accept passwords from other programs.
+
+**In Docker,** anyone who can open the site can see and change these settings, including the addresses, and what you type travels over your home network without encryption. The saved password is never shown.
 
 ### Getting a 1-year Claude Code token
 
@@ -321,6 +367,7 @@ PlexMonitor has no logins or passwords.
 
 - **Everyone who can open the site** can use every page and tool: search, Activity, Cleanup, collections, Settings, cover downloads and **Refresh now**.
 - **The setup page** is open to any browser until the first setup is done. After that, the Plex sign-in, server and library choices can only be changed on the computer PlexMonitor runs on. Other devices see a short "already set up" note.
+- **Alerts and Newsletter settings:** on Windows, only on the PC PlexMonitor runs on; in Docker, anyone who can open the site.
 - **Other websites** can't send changes to PlexMonitor, and your Plex token never reaches a browser.
 
 Because there's no password, anyone on your home Wi-Fi can change PlexMonitor's settings and, through Cleanup and collections, your Plex library. If you have guests, consider putting them on your router's guest network.
@@ -360,7 +407,7 @@ PlexMonitor has just started and is still connecting to Plex. The page reloads i
 Setup is locked after the first setup. See [Changing setup later](#15-changing-setup-later).
 
 **The browser says "Not secure".**
-PlexMonitor uses plain HTTP on your home network, so browsers show this label. No passwords are typed into PlexMonitor: the Plex sign-in happens on Plex's own, secure page.
+PlexMonitor uses plain HTTP on your home network, so browsers show this label. The Plex sign-in happens on Plex's own, secure page. In Docker, lookup keys, a Claude key and the newsletter's app password are typed over that plain connection, so only enter them on a network you trust.
 
 **New titles don't show up.**
 Use **Settings > Refresh Schedule > Refresh now**, or wait for the next scheduled refresh.
@@ -384,6 +431,7 @@ Open **⋯ > Logs**, open the **Library log**, **Claude log** or **Program log**
   - Docker: `data/.plex-reports` in the `plexmonitor` folder
 - The library site never contains your Plex token, server address or file paths.
 - PlexMonitor talks to your Plex server, plex.tv (to sign in), Audible's public catalog (for audiobook series), Wikidata (for movie box office figures), and any lookup services you've added a key for on the **Lookups** tab (TMDB, Fanart.tv, OMDb, Discogs). It downloads public lists from them and matches them on your computer; your library itself isn't sent anywhere.
+- If you turn them on, alerts go through ntfy and the newsletter goes through your own mail service, to the people you list.
 
 ## 18. Uninstalling
 
